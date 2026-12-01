@@ -3,6 +3,7 @@
 namespace App\Controllers\Teacher;
 
 use App\Controllers\BaseController;
+use App\Libraries\TeacherScope;
 use App\Models\KelasModel;
 use App\Models\SiswaModel;
 use App\Models\PresensiSiswaModel;
@@ -16,6 +17,7 @@ class Dashboard extends BaseController
     protected SiswaModel $siswaModel;
     protected PresensiSiswaModel $presensiSiswaModel;
     protected KehadiranModel $kehadiranModel;
+    protected TeacherScope $teacherScope;
 
     public function __construct()
     {
@@ -23,6 +25,7 @@ class Dashboard extends BaseController
         $this->siswaModel = new SiswaModel();
         $this->presensiSiswaModel = new PresensiSiswaModel();
         $this->kehadiranModel = new KehadiranModel();
+        $this->teacherScope = new TeacherScope($this->kelasModel, $this->siswaModel);
     }
 
     public function index()
@@ -146,7 +149,6 @@ class Dashboard extends BaseController
         $data = [
             'title' => 'Manajemen Kehadiran',
             'ctx' => 'teacher-attendance',
-            'kelas' => $kelas,
             'date' => Time::now()->toDateString()
         ];
 
@@ -155,20 +157,24 @@ class Dashboard extends BaseController
 
     public function getAttendanceList()
     {
-        $idKelas = $this->request->getVar('id_kelas');
-        $namaKelas = $this->request->getVar('kelas'); // Just passed back to view
+        $kelas = $this->teacherScope->getWaliKelas();
+
+        if ($kelas === null) {
+            return $this->denyAccess();
+        }
+
         $tanggal = $this->request->getVar('tanggal');
 
         if (! is_string($tanggal) || ! $this->isValidDate($tanggal)) {
             return $this->response->setStatusCode(400)->setBody('Tanggal tidak valid.');
         }
 
-        $result = $this->presensiSiswaModel->getPresensiByKelasTanggal($idKelas, $tanggal);
+        $result = $this->presensiSiswaModel->getPresensiByKelasTanggal($kelas['id_kelas'], $tanggal);
         $lewat = Time::parse($tanggal)->isAfter(Time::today());
 
         $data = [
             'data' => $result,
-            'kelas' => $namaKelas,
+            'kelas' => $kelas['kelas'],
             'lewat' => $lewat
         ];
 
@@ -177,13 +183,36 @@ class Dashboard extends BaseController
 
     public function getEditModal()
     {
-        $idPresensi = $this->request->getVar('id_presensi');
-        $idSiswa = $this->request->getVar('id_siswa');
+        $kelas = $this->teacherScope->getWaliKelas();
+
+        if ($kelas === null) {
+            return $this->denyAccess();
+        }
+
+        $siswa = $this->teacherScope->getStudentInKelas(
+            $this->request->getVar('id_siswa'),
+            $kelas
+        );
+
+        if ($siswa === null) {
+            return $this->denyAccess();
+        }
+
+        $idPresensi = cleanNumber($this->request->getVar('id_presensi'));
+        $presensi = null;
+
+        if ($idPresensi > 0) {
+            $presensi = $this->presensiSiswaModel->getPresensiById($idPresensi);
+
+            if ($presensi && (int) $presensi['id_siswa'] !== (int) $siswa['id_siswa']) {
+                return $this->denyAccess();
+            }
+        }
 
         $data = [
-            'presensi' => $this->presensiSiswaModel->getPresensiById($idPresensi),
+            'presensi' => $presensi,
             'listKehadiran' => $this->kehadiranModel->getAllKehadiran(),
-            'data' => $this->siswaModel->getSiswaById($idSiswa)
+            'data' => $siswa
         ];
 
         return view('teacher/absen/modal_ubah_kehadiran', $data);
@@ -191,9 +220,24 @@ class Dashboard extends BaseController
 
     public function updateSingleAttendance()
     {
+        $kelas = $this->teacherScope->getWaliKelas();
+
+        if ($kelas === null) {
+            return $this->denyAccess(true);
+        }
+
+        $siswa = $this->teacherScope->getStudentInKelas(
+            $this->request->getVar('id_siswa'),
+            $kelas
+        );
+
+        if ($siswa === null) {
+            return $this->denyAccess(true);
+        }
+
         $idKehadiran = $this->request->getVar('id_kehadiran');
-        $idSiswa = $this->request->getVar('id_siswa');
-        $idKelas = $this->request->getVar('id_kelas');
+        $idSiswa = $siswa['id_siswa'];
+        $idKelas = $siswa['id_kelas'];
         $tanggal = $this->request->getVar('tanggal');
         $jamMasuk = $this->request->getVar('jam_masuk');
         $jamKeluar = $this->request->getVar('jam_keluar');
@@ -203,12 +247,6 @@ class Dashboard extends BaseController
         $cek = $this->presensiSiswaModel->cekAbsen($idSiswa, $tanggal);
         $oldData = $cek ? $this->presensiSiswaModel->find($cek) : null;
 
-        // Update or Insert (updatePresensi handles logic if first arg is ID or null/false)
-        /* 
-           wait, presensiSiswaModel->updatePresensi(idPresensi, ...)
-           cekAbsen returns ID if exists, OR false.
-           If false, we pass null to create new.
-        */
         $result = $this->presensiSiswaModel->updatePresensi(
             $cek == false ? null : $cek,
             $idSiswa,
@@ -220,7 +258,7 @@ class Dashboard extends BaseController
             $keterangan
         );
 
-        $response['nama_siswa'] = $this->siswaModel->getSiswaById($idSiswa)['nama_siswa'];
+        $response['nama_siswa'] = $siswa['nama_siswa'];
         $response['status'] = $result ? true : false;
 
         if ($result) {

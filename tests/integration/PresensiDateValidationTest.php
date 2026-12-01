@@ -50,7 +50,7 @@ final class PresensiDateValidationTest extends CIUnitTestCase
 
     public function testTeacherAttendanceListRejectsSqlInjectionPayload(): void
     {
-        $this->actingAs($this->makeUser('guru'));
+        $this->actingAsWali();
 
         $this->post('teacher/attendance/get-list', [
             'id_kelas' => '1',
@@ -61,7 +61,7 @@ final class PresensiDateValidationTest extends CIUnitTestCase
 
     public function testTeacherAttendanceListRejectsMalformedDate(): void
     {
-        $this->actingAs($this->makeUser('guru'));
+        $this->actingAsWali();
 
         $this->post('teacher/attendance/get-list', [
             'id_kelas' => '1',
@@ -92,13 +92,45 @@ final class PresensiDateValidationTest extends CIUnitTestCase
 
     public function testTeacherAttendanceListAcceptsValidDate(): void
     {
-        $this->actingAs($this->makeUser('guru'));
+        $this->actingAsWali();
 
         $this->post('teacher/attendance/get-list', [
             'id_kelas' => '1',
             'kelas'    => 'X',
             'tanggal'  => '2024-01-01',
         ])->assertStatus(200);
+    }
+
+    private function actingAsWali(): User
+    {
+        $user = $this->makeUser('guru');
+
+        $this->db->table('tb_jurusan')->insert(['jurusan' => 'UJI-' . uniqid()]);
+        $jurusanId = (int) $this->db->insertID();
+
+        $this->db->table('tb_guru')->insert([
+            'nuptk'         => uniqid(),
+            'nama_guru'     => 'Guru Wali',
+            'jenis_kelamin' => 'L',
+            'alamat'        => 'Jl. Test',
+            'no_hp'         => '081200000001',
+            'unique_code'   => uniqid('guru-'),
+        ]);
+        $guruId = (int) $this->db->insertID();
+
+        $this->db->table('tb_kelas')->insert([
+            'tingkat'       => '10',
+            'id_jurusan'    => $jurusanId,
+            'index_kelas'   => 'A',
+            'id_wali_kelas' => $guruId,
+        ]);
+
+        $this->db->table('users')->where('id', $user->id)->update(['id_guru' => $guruId]);
+        $user = auth()->getProvider()->findById($user->id);
+
+        $this->actingAs($user);
+
+        return $user;
     }
 
     private function makeUser(string $group): User

@@ -7,14 +7,15 @@
             </div>
         </div>
         <div class="col">
-            <a href="#" class="btn btn-primary pl-3 mr-3 mt-3" onclick="getSiswa(lastIdKelas, lastKelas)" data-toggle="tab">
-                <i class="material-icons mr-2">refresh</i> Refresh
-            </a>
+            <button type="button" class="btn btn-primary pl-3 mr-3 mt-3" onclick="getSiswa()">
+                <i class="material-icons mr-2">refresh</i>
+                Refresh
+            </button>
         </div>
         <div class="col-auto">
             <div class="px-4">
                 <h3 class="text-end">
-                    <b class="text-primary"><?= $kelas; ?></b>
+                    <b class="text-primary"><?= esc($kelas); ?></b>
                 </h3>
             </div>
         </div>
@@ -74,36 +75,3 @@
         <?php endif; ?>
     </div>
 </div>
-
-<?php
-function kehadiran($kehadiran): array
-{
-    $text = '';
-    $color = '';
-    switch ($kehadiran) {
-        case 1:
-            $color = 'success';
-            $text = 'Hadir';
-            break;
-        case 2:
-            $color = 'warning';
-            $text = 'Sakit';
-            break;
-        case 3:
-            $color = 'info';
-            $text = 'Izin';
-            break;
-        case 4:
-            $color = 'danger';
-            $text = 'Tanpa keterangan';
-            break;
-        case 5:
-        default:
-            $color = 'disabled';
-            $text = 'Belum tersedia';
-            break;
-    }
-
-    return ['color' => $color, 'text' => $text];
-}
-?>

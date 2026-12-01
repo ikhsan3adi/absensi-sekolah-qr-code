@@ -9,7 +9,7 @@
                   <div class="pt-3 pl-3 pb-2">
                      <h4><b>Tanggal</b></h4>
                      <input class="form-control" type="date" name="tanggal" id="tanggal"
-                        value="<?= $date; ?>" onchange="getSiswa(<?= $kelas['id_kelas']; ?>, '<?= $kelas['kelas']; ?>')">
+                        value="<?= $date; ?>" onchange="getSiswa()">
                   </div>
                </div>
             </div>
@@ -45,22 +45,17 @@
 
 <?= $this->section('scripts') ?>
 <script>
-    var lastIdKelas = <?= $kelas['id_kelas']; ?>;
-    var lastKelas = '<?= $kelas['kelas']; ?>';
-
    $(document).ready(function() {
-       getSiswa(lastIdKelas, lastKelas);
+       getSiswa();
    });
 
-   function getSiswa(idKelas, kelas) {
+   function getSiswa() {
       var tanggal = $('#tanggal').val();
 
       jQuery.ajax({
          url: "<?= base_url('/teacher/attendance/get-list'); ?>",
          type: 'post',
          data: setAjaxData({
-            'kelas': kelas,
-            'id_kelas': idKelas,
             'tanggal': tanggal
          }),
          success: function (response, status, xhr) {
@@ -71,8 +66,6 @@
             $('#dataSiswa').html(thrown);
          }
       });
-      lastIdKelas = idKelas;
-      lastKelas = kelas;
    }
 
    function getDataKehadiran(idPresensi, idSiswa) {
@@ -108,7 +101,7 @@
          data: setSerializedData(form),
          success: function (response, status, xhr) {
             if (response['status']) {
-               getSiswa(lastIdKelas, lastKelas);
+               getSiswa();
                alert('Berhasil ubah kehadiran : ' + response['nama_siswa']);
             } else {
                alert('Gagal ubah kehadiran : ' + response['nama_siswa']);

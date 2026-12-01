@@ -79,4 +79,18 @@ abstract class BaseController extends Controller
          return false;
       }
    }
+
+   protected function denyAccess(bool $asJson = false): ResponseInterface
+   {
+      $response = $this->response->setStatusCode(403);
+
+      if ($asJson) {
+         return $response->setJSON([
+            'status'  => 'error',
+            'message' => 'Forbidden'
+         ]);
+      }
+
+      return $response->setBody('Forbidden');
+   }
 }
