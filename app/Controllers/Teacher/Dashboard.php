@@ -149,7 +149,6 @@ class Dashboard extends BaseController
         $data = [
             'title' => 'Manajemen Kehadiran',
             'ctx' => 'teacher-attendance',
-            'kelas' => $kelas,
             'date' => Time::now()->toDateString()
         ];
 
