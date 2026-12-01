@@ -3,6 +3,7 @@
 namespace App\Controllers\Teacher;
 
 use App\Controllers\BaseController;
+use App\Libraries\TeacherScope;
 use App\Models\PerizinanModel;
 use App\Models\PresensiSiswaModel;
 use App\Models\SiswaModel;
@@ -14,6 +15,7 @@ class Perizinan extends BaseController
     protected $presensiSiswaModel;
     protected $siswaModel;
     protected $kelasModel;
+    protected TeacherScope $teacherScope;
 
     public function __construct()
     {
@@ -21,6 +23,7 @@ class Perizinan extends BaseController
         $this->presensiSiswaModel = new PresensiSiswaModel();
         $this->siswaModel = new SiswaModel();
         $this->kelasModel = new KelasModel();
+        $this->teacherScope = new TeacherScope($this->kelasModel, $this->siswaModel);
         helper(['user_helper']);
     }
 
@@ -58,12 +61,39 @@ class Perizinan extends BaseController
 
     public function konfirmasi()
     {
-        $id_perizinan = request()->getPost('id_perizinan');
+        $kelas = $this->teacherScope->getWaliKelas();
+
+        if ($kelas === null) {
+            return $this->forbid();
+        }
+
+        $perizinan = $this->perizinanModel->find(
+            cleanNumber(request()->getPost('id_perizinan'))
+        );
+
+        if (empty($perizinan) || empty($perizinan['id_siswa'])) {
+            return $this->forbid();
+        }
+
+        $siswa = $this->teacherScope->getStudentInKelas($perizinan['id_siswa'], $kelas);
+
+        if ($siswa === null) {
+            return $this->forbid();
+        }
+
         $status = request()->getPost('status');
         $id_petugas = user_id();
 
-        $result = $this->perizinanModel->konfirmasiPerizinan($id_perizinan, $status, $id_petugas);
+        $result = $this->perizinanModel->konfirmasiPerizinan($perizinan['id_perizinan'], $status, $id_petugas);
 
         return $this->response->setJSON($result);
+    }
+
+    private function forbid()
+    {
+        return $this->response->setStatusCode(403)->setJSON([
+            'status' => 'error',
+            'message' => 'Forbidden'
+        ]);
     }
 }
