@@ -18,20 +18,27 @@ class TeacherScope
 
     public function getWaliKelas(): ?array
     {
-        $user = user();
-
-        if ($user === null || empty($user->id_guru)) {
+        if (! is_guru()) {
             return null;
         }
 
-        $kelas = $this->kelasModel->getKelasByWali($user->id_guru);
+        return $this->getWaliKelasFor(user()->id_guru);
+    }
+
+    public function getWaliKelasFor($idGuru): ?array
+    {
+        if (empty($idGuru)) {
+            return null;
+        }
+
+        $kelas = $this->kelasModel->getKelasByWali($idGuru);
 
         return empty($kelas) ? null : $kelas;
     }
 
     public function getStudentInKelas($idSiswa, array $kelas): ?array
     {
-        $siswa = $this->siswaModel->find(cleanNumber($idSiswa));
+        $siswa = $this->siswaModel->getSiswaById(cleanNumber($idSiswa));
 
         if (empty($siswa) || (int) $siswa['id_kelas'] !== (int) $kelas['id_kelas']) {
             return null;

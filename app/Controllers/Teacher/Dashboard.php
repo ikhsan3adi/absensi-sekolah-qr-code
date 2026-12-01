@@ -161,7 +161,7 @@ class Dashboard extends BaseController
         $kelas = $this->teacherScope->getWaliKelas();
 
         if ($kelas === null) {
-            return $this->response->setStatusCode(403)->setBody('Forbidden');
+            return $this->denyAccess();
         }
 
         $tanggal = $this->request->getVar('tanggal');
@@ -187,7 +187,7 @@ class Dashboard extends BaseController
         $kelas = $this->teacherScope->getWaliKelas();
 
         if ($kelas === null) {
-            return $this->response->setStatusCode(403)->setBody('Forbidden');
+            return $this->denyAccess();
         }
 
         $siswa = $this->teacherScope->getStudentInKelas(
@@ -196,7 +196,7 @@ class Dashboard extends BaseController
         );
 
         if ($siswa === null) {
-            return $this->response->setStatusCode(403)->setBody('Forbidden');
+            return $this->denyAccess();
         }
 
         $idPresensi = cleanNumber($this->request->getVar('id_presensi'));
@@ -206,7 +206,7 @@ class Dashboard extends BaseController
             $presensi = $this->presensiSiswaModel->getPresensiById($idPresensi);
 
             if ($presensi && (int) $presensi['id_siswa'] !== (int) $siswa['id_siswa']) {
-                return $this->response->setStatusCode(403)->setBody('Forbidden');
+                return $this->denyAccess();
             }
         }
 
@@ -224,10 +224,7 @@ class Dashboard extends BaseController
         $kelas = $this->teacherScope->getWaliKelas();
 
         if ($kelas === null) {
-            return $this->response->setStatusCode(403)->setJSON([
-                'status' => 'error',
-                'message' => 'Forbidden'
-            ]);
+            return $this->denyAccess(true);
         }
 
         $siswa = $this->teacherScope->getStudentInKelas(
@@ -236,10 +233,7 @@ class Dashboard extends BaseController
         );
 
         if ($siswa === null) {
-            return $this->response->setStatusCode(403)->setJSON([
-                'status' => 'error',
-                'message' => 'Forbidden'
-            ]);
+            return $this->denyAccess(true);
         }
 
         $idKehadiran = $this->request->getVar('id_kehadiran');
@@ -254,12 +248,6 @@ class Dashboard extends BaseController
         $cek = $this->presensiSiswaModel->cekAbsen($idSiswa, $tanggal);
         $oldData = $cek ? $this->presensiSiswaModel->find($cek) : null;
 
-        // Update or Insert (updatePresensi handles logic if first arg is ID or null/false)
-        /* 
-           wait, presensiSiswaModel->updatePresensi(idPresensi, ...)
-           cekAbsen returns ID if exists, OR false.
-           If false, we pass null to create new.
-        */
         $result = $this->presensiSiswaModel->updatePresensi(
             $cek == false ? null : $cek,
             $idSiswa,

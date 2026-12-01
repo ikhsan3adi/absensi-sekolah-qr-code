@@ -64,7 +64,7 @@ class Perizinan extends BaseController
         $kelas = $this->teacherScope->getWaliKelas();
 
         if ($kelas === null) {
-            return $this->forbid();
+            return $this->denyAccess(true);
         }
 
         $perizinan = $this->perizinanModel->find(
@@ -72,13 +72,13 @@ class Perizinan extends BaseController
         );
 
         if (empty($perizinan) || empty($perizinan['id_siswa'])) {
-            return $this->forbid();
+            return $this->denyAccess(true);
         }
 
         $siswa = $this->teacherScope->getStudentInKelas($perizinan['id_siswa'], $kelas);
 
         if ($siswa === null) {
-            return $this->forbid();
+            return $this->denyAccess(true);
         }
 
         $status = request()->getPost('status');
@@ -87,13 +87,5 @@ class Perizinan extends BaseController
         $result = $this->perizinanModel->konfirmasiPerizinan($perizinan['id_perizinan'], $status, $id_petugas);
 
         return $this->response->setJSON($result);
-    }
-
-    private function forbid()
-    {
-        return $this->response->setStatusCode(403)->setJSON([
-            'status' => 'error',
-            'message' => 'Forbidden'
-        ]);
     }
 }

@@ -3,22 +3,18 @@
 namespace App\Controllers\Admin;
 
 use App\Controllers\BaseController;
+use App\Libraries\TeacherScope;
 use App\Models\PerizinanModel;
-use App\Models\PresensiSiswaModel;
-use App\Models\SiswaModel;
-use CodeIgniter\I18n\Time;
 
 class Perizinan extends BaseController
 {
     protected $perizinanModel;
-    protected $presensiSiswaModel;
-    protected $siswaModel;
+    protected TeacherScope $teacherScope;
 
     public function __construct()
     {
         $this->perizinanModel = new PerizinanModel();
-        $this->presensiSiswaModel = new PresensiSiswaModel();
-        $this->siswaModel = new SiswaModel();
+        $this->teacherScope = new TeacherScope();
         helper(['user_helper']);
     }
 
@@ -74,7 +70,7 @@ class Perizinan extends BaseController
     {
         $user = user();
         if ($user === null) {
-            return $this->response->setStatusCode(403)->setBody('Forbidden');
+            return $this->denyAccess();
         }
 
         $filename = basename((string) $filename);
@@ -86,7 +82,7 @@ class Perizinan extends BaseController
 
         if (! $user->can('permits.manage')) {
             if (! $user->can('teacher.access') || ! $this->isPermitInTeacherClass($perizinan, $user->id_guru ?? null)) {
-                return $this->response->setStatusCode(403)->setBody('Forbidden');
+                return $this->denyAccess();
             }
         }
 
@@ -112,15 +108,13 @@ class Perizinan extends BaseController
             return false;
         }
 
-        $siswa = $this->siswaModel->find($perizinan['id_siswa']);
-        if (! $siswa) {
+        $kelas = $this->teacherScope->getWaliKelasFor($idGuru);
+
+        if ($kelas === null) {
             return false;
         }
 
-        return $this->perizinanModel->db->table('tb_kelas')
-            ->where('id_kelas', $siswa['id_kelas'])
-            ->where('id_wali_kelas', $idGuru)
-            ->countAllResults() > 0;
+        return $this->teacherScope->getStudentInKelas($perizinan['id_siswa'], $kelas) !== null;
     }
 
     private function denyUnlessPermitted()
@@ -130,6 +124,6 @@ class Perizinan extends BaseController
             return null;
         }
 
-        return $this->response->setStatusCode(403)->setBody('Forbidden');
+        return $this->denyAccess();
     }
 }
