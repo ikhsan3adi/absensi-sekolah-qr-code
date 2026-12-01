@@ -7,9 +7,10 @@
             </div>
         </div>
         <div class="col">
-            <a href="#" class="btn btn-primary pl-3 mr-3 mt-3" onclick="getSiswa(lastIdKelas, lastKelas)" data-toggle="tab">
-                <i class="material-icons mr-2">refresh</i> Refresh
-            </a>
+            <button type="button" class="btn btn-primary pl-3 mr-3 mt-3" onclick="getSiswa()">
+                <i class="material-icons mr-2">refresh</i>
+                Refresh
+            </button>
         </div>
         <div class="col-auto">
             <div class="px-4">
