@@ -73,7 +73,7 @@
          <td align="center"><?= $i + 1; ?></td>
          <td><?= $siswa['nama_siswa']; ?></td>
          <?php foreach ($listAbsen as $absen): ?>
-            <?= kehadiran($absen[$i]['id_kehadiran'] ?? ($absen['lewat'] ? 5 : 4)); ?>
+            <?= kehadiran_cell($absen[$i]['id_kehadiran'] ?? ($absen['lewat'] ? 5 : 4)); ?>
          <?php endforeach; ?>
          <td align="center">
             <?= $jumlahHadir != 0 ? $jumlahHadir : '-'; ?>
@@ -108,30 +108,4 @@
       <td>: <?= $rekapSiswa['perempuan']; ?></td>
    </tr>
 </table>
-<?php
-function kehadiran($kehadiran)
-{
-   $text = '';
-   switch ($kehadiran) {
-      case 1:
-         $text = "<td align='center' style='background-color:lightgreen;'>H</td>";
-         break;
-      case 2:
-         $text = "<td align='center' style='background-color:yellow;'>S</td>";
-         break;
-      case 3:
-         $text = "<td align='center' style='background-color:yellow;'>I</td>";
-         break;
-      case 4:
-         $text = "<td align='center' style='background-color:red;'>A</td>";
-         break;
-      case 5:
-      default:
-         $text = "<td></td>";
-         break;
-   }
-
-   return $text;
-}
-?>
 <?= $this->endSection() ?>
