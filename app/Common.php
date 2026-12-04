@@ -315,3 +315,30 @@ if (!function_exists('isWorkingDay')) {
         return $dayNum <= 5;
     }
 }
+
+//mask a person's name so public lookups do not leak the full identity
+if (!function_exists('maskName')) {
+    function maskName(?string $name): string
+    {
+        $name = trim((string) $name);
+        if ($name === '') {
+            return '';
+        }
+
+        $parts = preg_split('/\s+/', $name) ?: [];
+        $masked = [];
+
+        foreach ($parts as $part) {
+            $length = function_exists('mb_strlen') ? mb_strlen($part) : strlen($part);
+            if ($length <= 1) {
+                $masked[] = $part;
+                continue;
+            }
+
+            $first = function_exists('mb_substr') ? mb_substr($part, 0, 1) : substr($part, 0, 1);
+            $masked[] = $first . str_repeat('*', $length - 1);
+        }
+
+        return implode(' ', $masked);
+    }
+}
