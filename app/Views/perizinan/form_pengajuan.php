@@ -66,7 +66,6 @@
                                     <div class="col-md-12">
                                         <div class="alert alert-info py-2">
                                             Nama: <b id="namaSiswa"></b>
-                                            <input type="hidden" name="id_target" id="id_target">
                                         </div>
                                     </div>
                                 </div>
@@ -133,7 +132,6 @@
         const labelId = document.getElementById('labelId');
         const containerSiswa = document.getElementById('containerSiswa');
         const namaSiswa = document.getElementById('namaSiswa');
-        const idTarget = document.getElementById('id_target');
         const btnSubmit = document.getElementById('btnSubmit');
         const typeRadios = document.querySelectorAll('input[name="type"]');
 
@@ -164,7 +162,6 @@
                     if (result.status === 'success') {
                         containerSiswa.style.display = 'block';
                         namaSiswa.innerText = result.data.nama;
-                        idTarget.value = result.data.id;
                         btnSubmit.disabled = false;
                         swal("Berhasil", "Data ditemukan: " + result.data.nama, "success");
                     } else {

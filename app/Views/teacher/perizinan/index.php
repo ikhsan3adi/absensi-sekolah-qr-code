@@ -56,7 +56,7 @@
                                                         <?= $p['tipe_izin'] ?>
                                                     </span>
                                                 </td>
-                                                <td><?= $p['alasan'] ?></td>
+                                                <td><?= esc($p['alasan'] ?? '') ?></td>
                                                 <td>
                                                     <a href="<?= base_url('admin/perizinan/bukti/' . rawurlencode($p['bukti'])) ?>" target="_blank">
                                                         <img src="<?= base_url('admin/perizinan/bukti/' . rawurlencode($p['bukti'])) ?>" width="50" class="img-thumbnail">
