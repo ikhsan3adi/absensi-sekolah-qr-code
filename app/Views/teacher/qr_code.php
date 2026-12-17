@@ -28,7 +28,7 @@
         <?php endif; ?>
         <div class="card">
           <div class="card-header card-header-primary">
-            <h4 class="card-title"><b>QR Code Siswa - <?= $kelas['kelas']; ?></b></h4>
+            <h4 class="card-title"><b>QR Code Siswa - <?= esc($kelas['kelas']); ?></b></h4>
             <p class="card-category">Generate dan download QR Code untuk siswa di kelas Anda</p>
           </div>
           <div class="card-body">
@@ -80,8 +80,8 @@
                             foreach ($siswa as $s): ?>
                               <tr>
                                 <td><?= $i++; ?></td>
-                                <td><?= $s['nis']; ?></td>
-                                <td><?= $s['nama_siswa']; ?></td>
+                                <td><?= esc($s['nis']); ?></td>
+                                <td><?= esc($s['nama_siswa']); ?></td>
                                 <td class="text-center">
                                   <a href="<?= base_url('admin/qr/siswa/' . $s['id_siswa'] . '/download'); ?>" class="btn btn-info btn-sm">
                                     <i class="material-icons">download</i> Download QR
@@ -116,15 +116,14 @@
   });
 
   const dataSiswa = [
-    <?php foreach ($siswa as $value) {
-      echo "{
-              'nama' : `$value[nama_siswa]`,
-              'unique_code' : `$value[unique_code]`,
-              'id_kelas' : `$value[id_kelas]`,
-              'nomor' : `$value[nis]`
-            },";
-    }
-    ; ?>
+    <?php foreach ($siswa as $value): ?>
+      {
+        'nama': <?= json_encode($value['nama_siswa'], JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) ?>,
+        'unique_code': <?= json_encode($value['unique_code'], JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) ?>,
+        'id_kelas': <?= json_encode($value['id_kelas'], JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) ?>,
+        'nomor': <?= json_encode($value['nis'], JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) ?>
+      },
+    <?php endforeach; ?>
   ];
 
   function generateAllQrSiswa() {

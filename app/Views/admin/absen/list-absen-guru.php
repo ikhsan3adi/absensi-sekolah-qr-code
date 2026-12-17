@@ -21,16 +21,16 @@
                ?>
                <tr>
                   <td><?= $no; ?></td>
-                  <td><?= $value['nuptk']; ?></td>
-                  <td><b><?= $value['nama_guru']; ?></b></td>
+                  <td><?= esc($value['nuptk']); ?></td>
+                  <td><b><?= esc($value['nama_guru']); ?></b></td>
                   <td>
                      <p class="p-2 my-auto w-100 badge badge-<?= $kehadiran['color']; ?> text-center">
                         <b><?= $kehadiran['text']; ?></b>
                      </p>
                   </td>
-                  <td><b><?= $value['jam_masuk'] ?? '-'; ?></b></td>
-                  <td><b><?= $value['jam_keluar'] ?? '-'; ?></b></td>
-                  <td><?= $value['keterangan'] ?? '-'; ?></td>
+                  <td><b><?= esc($value['jam_masuk'] ?? '-'); ?></b></td>
+                  <td><b><?= esc($value['jam_keluar'] ?? '-'); ?></b></td>
+                  <td><?= esc($value['keterangan'] ?? '-'); ?></td>
                   <td>
                      <?php if (!$lewat && can_edit_attendance()): ?>
                         <button data-toggle="modal" data-target="#ubahModal" onclick="getDataKehadiran(<?= $value['id_presensi'] ?? '-1'; ?>, <?= $value['id_guru']; ?>)" class="btn btn-info p-2"

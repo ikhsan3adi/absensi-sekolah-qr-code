@@ -27,7 +27,7 @@
                             <div class="form-group mt-4">
                                 <label for="email"><?= lang('Auth.email') ?></label>
                                 <input type="email" id="email" class="form-control <?php if (session('errors.email')): ?>is-invalid<?php endif ?>" name="email" aria-describedby="emailHelp"
-                                    placeholder="example@email.com" value="<?= old('email') ?>">
+                                    placeholder="example@email.com" value="<?= esc(old('email'), 'attr') ?>">
                                 <?php if (session('errors.email')): ?>
                                     <div class="invalid-feedback">
                                         <?= session('errors.email') ?>
@@ -38,7 +38,7 @@
                             <div class="form-group mt-4">
                                 <label for="username"><?= lang('Auth.username') ?></label>
                                 <input type="text" id="username" class="form-control <?php if (session('errors.username')): ?>is-invalid<?php endif ?>" name="username" placeholder="yourusername"
-                                    value="<?= old('username') ?>">
+                                    value="<?= esc(old('username'), 'attr') ?>">
                                 <div class="invalid-feedback">
                                     <?= session('errors.username') ?>
                                 </div>
@@ -84,7 +84,7 @@
                                         <select class="custom-select" id="id_guru" name="id_guru">
                                             <option value="">--Pilih Guru--</option>
                                             <?php foreach ($guru as $g): ?>
-                                                <option value="<?= $g['id_guru']; ?>" <?= old('id_guru') == $g['id_guru'] ? 'selected' : ''; ?>><?= $g['nama_guru']; ?></option>
+                                                <option value="<?= $g['id_guru']; ?>" <?= old('id_guru') == $g['id_guru'] ? 'selected' : ''; ?>><?= esc($g['nama_guru']); ?></option>
                                             <?php endforeach; ?>
                                         </select>
                                     </div>

@@ -22,7 +22,7 @@
                            <div class="row">
                               <div class="col-md-4 col-lg-5">
                                  <h4 class="card-title"><b>Daftar Guru</b></h4>
-                                 <p class="card-category">Angkatan <?= $generalSettings->school_year; ?></p>
+                                 <p class="card-category">Angkatan <?= esc($generalSettings->school_year); ?></p>
                               </div>
                               <div class="ml-md-auto col-auto row">
                                  <div class="col-12 col-sm-auto nav nav-tabs">

@@ -12,5 +12,5 @@
 
    <?= $this->include('templates/css'); ?>
 
-   <title><?= $title ?></title>
+   <title><?= esc($title) ?></title>
 </head>

@@ -13,7 +13,7 @@
                                     <div class="card">
                                         <div class="card-header card-header-primary d-flex justify-content-between align-items-center">
                                             <div>
-                                                <h4 class="card-title"><?= $title ?></h4>
+                                                <h4 class="card-title"><?= esc($title) ?></h4>
                                                 <p class="card-category">Kelola pengajuan izin dan sakit siswa di kelas Anda</p>
                                             </div>
                                             <button type="button" class="btn btn-white btn-round btn-just-icon" onclick="location.reload()" title="Refresh Data">
@@ -42,8 +42,8 @@
                                             <tr>
                                                 <td><?= $index + 1 ?></td>
                                                 <td>
-                                                    <b><?= $p['nama_siswa'] ?></b><br>
-                                                    <small><?= $p['nis'] ?></small>
+                                                    <b><?= esc($p['nama_siswa']) ?></b><br>
+                                                    <small><?= esc($p['nis']) ?></small>
                                                 </td>
                                                 <td>
                                                     <?= date('d/m/Y', strtotime($p['tanggal_mulai'])) ?> 
@@ -53,7 +53,7 @@
                                                 </td>
                                                 <td>
                                                     <span class="badge badge-<?= $p['tipe_izin'] == 'Sakit' ? 'warning' : 'info' ?>">
-                                                        <?= $p['tipe_izin'] ?>
+                                                        <?= esc($p['tipe_izin']) ?>
                                                     </span>
                                                 </td>
                                                 <td><?= esc($p['alasan'] ?? '') ?></td>

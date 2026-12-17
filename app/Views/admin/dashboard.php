@@ -65,7 +65,7 @@
                     <div class="card-footer">
                         <div class="stats">
                             <i class="material-icons">home</i>
-                            <?= $generalSettings->school_name; ?>
+                            <?= esc($generalSettings->school_name); ?>
                         </div>
                     </div>
                 </div>
@@ -154,7 +154,7 @@
                     <div class="card-footer">
                         <div class="stats">
                             <i class="material-icons">home</i>
-                            <?= $generalSettings->school_name; ?>
+                            <?= esc($generalSettings->school_name); ?>
                         </div>
                     </div>
                 </div>
@@ -208,8 +208,8 @@
                                             <option value="">-- Semua Kelas (<?= count($siswa) ?> siswa) --
                                             </option>
                                             <?php foreach ($kelas as $k): ?>
-                                                <option value="<?= $k['id_kelas'] ?>" data-kelas="<?= $k['kelas'] ?>">
-                                                    <?= $k['kelas'] ?> (
+                                                <option value="<?= $k['id_kelas'] ?>" data-kelas="<?= esc($k['kelas'], 'attr') ?>">
+                                                    <?= esc($k['kelas']) ?> (
                                                     <?= $k['jumlah_siswa'] ?? 0 ?> siswa)
                                                 </option>
                                             <?php endforeach; ?>
@@ -302,8 +302,8 @@
                                 <?php endif; ?>
                                 <?php foreach ($topLateStudents as $ls): ?>
                                     <tr>
-                                        <td><?= $ls['nis'] ?></td>
-                                        <td><b><?= $ls['nama_siswa'] ?></b><br><small><?= $ls['tingkat'] ?> <?= $ls['jurusan'] ?> <?= $ls['index_kelas'] ?></small></td>
+                                        <td><?= esc($ls['nis']) ?></td>
+                                        <td><b><?= esc($ls['nama_siswa']) ?></b><br><small><?= esc($ls['tingkat']) ?> <?= esc($ls['jurusan']) ?> <?= esc($ls['index_kelas']) ?></small></td>
                                         <td><span class="badge badge-warning"><?= $ls['poin_pelanggaran'] ?></span></td>
                                     </tr>
                                 <?php endforeach; ?>
@@ -335,8 +335,8 @@
                                 <?php endif; ?>
                                 <?php foreach ($absenteeAlerts as $aa): ?>
                                     <tr>
-                                        <td><b><?= $aa['nama_siswa'] ?></b><br><small><?= $aa['nis'] ?></small></td>
-                                        <td><?= $aa['tingkat'] ?> <?= $aa['jurusan'] ?> <?= $aa['index_kelas'] ?></td>
+                                        <td><b><?= esc($aa['nama_siswa']) ?></b><br><small><?= esc($aa['nis']) ?></small></td>
+                                        <td><?= esc($aa['tingkat']) ?> <?= esc($aa['jurusan']) ?> <?= esc($aa['index_kelas']) ?></td>
                                         <td><span class="badge badge-danger">Alfa <?= $aa['days_count'] ?> Hari</span></td>
                                     </tr>
                                 <?php endforeach; ?>

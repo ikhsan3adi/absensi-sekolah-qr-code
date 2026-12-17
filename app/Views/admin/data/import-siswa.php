@@ -14,7 +14,7 @@
                                     <div class="row">
                                         <div class="col-md-4 col-lg-5">
                                             <h4 class="card-title"><b>Bulk Post Upload Siswa</b></h4>
-                                            <p class="card-category">Angkatan <?= $generalSettings->school_year; ?></p>
+                                            <p class="card-category">Angkatan <?= esc($generalSettings->school_year); ?></p>
                                         </div>
                                     </div>
                                 </div>
@@ -100,8 +100,8 @@
                             foreach ($kelas as $value) : ?>
                                 <tr>
                                     <td><?= $value['id_kelas']; ?></td>
-                                    <td><b><?= $value['kelas']; ?></b></td>
-                                    <td><?= $value['jurusan']; ?></td>
+                                    <td><b><?= esc($value['kelas']); ?></b></td>
+                                    <td><?= esc($value['jurusan']); ?></td>
                                 </tr>
                             <?php
                             endforeach; ?>

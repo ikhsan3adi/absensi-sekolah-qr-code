@@ -99,7 +99,7 @@
                             foreach ($guru as $value) : ?>
                                 <tr>
                                     <td><?= $value['id_guru']; ?></td>
-                                    <td><b><?= $value['nama_guru']; ?></b></td>
+                                    <td><b><?= esc($value['nama_guru']); ?></b></td>
                                 </tr>
                             <?php
                             endforeach; ?>

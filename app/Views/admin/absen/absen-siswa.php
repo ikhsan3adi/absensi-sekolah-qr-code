@@ -23,8 +23,8 @@
                            $namaKelas = $value['kelas'];
                            ?>
                            <div class="col-sm-6 col-lg-4">
-                              <button id="kelas-<?= $idKelas; ?>" onclick="getSiswa(<?= $idKelas; ?>, '<?= $namaKelas; ?>')" class="btn btn-primary w-100 px-1" title="Wali Kelas: <?= $value['nama_wali_kelas'] ?? '-'; ?>">
-                                 <?= $namaKelas; ?>
+                              <button id="kelas-<?= $idKelas; ?>" onclick="getSiswa(<?= (int) $idKelas ?>, <?= esc(json_encode($namaKelas, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP), 'attr') ?>)" class="btn btn-primary w-100 px-1" title="Wali Kelas: <?= esc($value['nama_wali_kelas'] ?? '-', 'attr'); ?>">
+                                 <?= esc($namaKelas); ?>
                               </button>
                            </div>
                         <?php endforeach; ?>

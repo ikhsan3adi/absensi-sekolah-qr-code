@@ -18,7 +18,7 @@
 
               <div class="form-group mt-4">
                 <label for="jurusan">Nama jurusan</label>
-                <input type="text" id="jurusan" class="form-control <?= invalidFeedback('jurusan') ? 'is-invalid' : ''; ?>" name="jurusan" placeholder="'X', 'XI', '11'" value="<?= old('jurusan') ?? $jurusan->jurusan  ?? '' ?>">
+                <input type="text" id="jurusan" class="form-control <?= invalidFeedback('jurusan') ? 'is-invalid' : ''; ?>" name="jurusan" placeholder="'X', 'XI', '11'" value="<?= esc(old('jurusan') ?? $jurusan->jurusan  ?? '', 'attr') ?>">
                 <div class="invalid-feedback">
                   <?= invalidFeedback('jurusan'); ?>
                 </div>

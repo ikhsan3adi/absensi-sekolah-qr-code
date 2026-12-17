@@ -8,7 +8,7 @@
                 <div class="card">
                     <div class="card-header card-header-primary d-flex justify-content-between align-items-center">
                         <div>
-                            <h4 class="card-title"><?= $title ?></h4>
+                            <h4 class="card-title"><?= esc($title) ?></h4>
                             <p class="card-category">Kelola pengajuan izin dan sakit siswa</p>
                         </div>
                         <div class="ml-auto col-auto row">
@@ -49,11 +49,11 @@
                                             <td><?= $index + 1 ?></td>
                                             <td>
                                                 <?php if (!empty($p['id_siswa'])): ?>
-                                                    <b><?= $p['nama_siswa'] ?></b> <span class="badge badge-default">Siswa</span><br>
-                                                    <small><?= $p['nis'] ?> | <?= $p['tingkat'] ?> <?= $p['jurusan'] ?> <?= $p['index_kelas'] ?></small>
+                                                    <b><?= esc($p['nama_siswa']) ?></b> <span class="badge badge-default">Siswa</span><br>
+                                                    <small><?= esc($p['nis']) ?> | <?= esc($p['tingkat']) ?> <?= esc($p['jurusan']) ?> <?= esc($p['index_kelas']) ?></small>
                                                 <?php else: ?>
-                                                    <b><?= $p['nama_guru'] ?></b> <span class="badge badge-primary">Guru</span><br>
-                                                    <small>NUPTK: <?= $p['nuptk'] ?></small>
+                                                    <b><?= esc($p['nama_guru']) ?></b> <span class="badge badge-primary">Guru</span><br>
+                                                    <small>NUPTK: <?= esc($p['nuptk']) ?></small>
                                                 <?php endif; ?>
                                             </td>
                                             <td>
@@ -64,7 +64,7 @@
                                             </td>
                                             <td>
                                                 <span class="p-2 badge badge-<?= $p['tipe_izin'] == 'Sakit' ? 'warning' : 'info' ?>">
-                                                    <?= $p['tipe_izin'] ?>
+                                                    <?= esc($p['tipe_izin']) ?>
                                                 </span>
                                             </td>
                                             <td><?= esc($p['alasan'] ?? '') ?></td>

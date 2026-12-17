@@ -6,16 +6,16 @@
       <td><img src="<?= getLogo(); ?>" width="100px" height="100px"></img></td>
       <td width="100%">
          <h2 align="center">DAFTAR HADIR SISWA</h2>
-         <h4 align="center"><?= $generalSettings->school_name; ?></h4>
-         <h4 align="center">TAHUN PELAJARAN <?= $generalSettings->school_year; ?></h4>
+         <h4 align="center"><?= esc($generalSettings->school_name); ?></h4>
+         <h4 align="center">TAHUN PELAJARAN <?= esc($generalSettings->school_year); ?></h4>
       </td>
       <td>
          <div style="width:100px"></div>
       </td>
    </tr>
 </table>
-<span>Bulan : <?= $bulan; ?></span>
-<span style="position: absolute;right: 0;">Kelas : <?= "{$kelas['kelas']}"; ?></span>
+<span>Bulan : <?= esc($bulan); ?></span>
+<span style="position: absolute;right: 0;">Kelas : <?= esc($kelas['kelas']); ?></span>
 <table align="center" border="1">
    <tr>
       <td></td>
@@ -71,7 +71,7 @@
       ?>
       <tr>
          <td align="center"><?= $i + 1; ?></td>
-         <td><?= $siswa['nama_siswa']; ?></td>
+         <td><?= esc($siswa['nama_siswa']); ?></td>
          <?php foreach ($listAbsen as $absen): ?>
             <?= kehadiran_cell($absen[$i]['id_kehadiran'] ?? ($absen['lewat'] ? 5 : 4)); ?>
          <?php endforeach; ?>

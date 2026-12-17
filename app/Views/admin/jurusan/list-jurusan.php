@@ -10,7 +10,7 @@
       foreach ($data as $value): ?>
         <tr>
           <td><?= $i; ?></td>
-          <td><?= $value['jurusan']; ?></td>
+          <td><?= esc($value['jurusan']); ?></td>
           <td>
             <a href="<?= base_url('admin/jurusan/edit/' . $value['id']); ?>" type="button" class="btn btn-primary p-2" id="<?= $value['id']; ?>">
               <i class="material-icons">edit</i>

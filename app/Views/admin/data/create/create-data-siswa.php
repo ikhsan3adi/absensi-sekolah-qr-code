@@ -31,7 +31,7 @@
                         <label for="nis">NIS</label>
                         <input type="text" id="nis"
                            class="form-control <?= $validation->getError('nis') ? 'is-invalid' : ''; ?>" name="nis"
-                           placeholder="1234" value="<?= old('nis') ?? $oldInput['nis'] ?? '' ?>">
+                           placeholder="1234" value="<?= esc(old('nis') ?? $oldInput['nis'] ?? '', 'attr') ?>">
                         <div class="invalid-feedback">
                            <?= $validation->getError('nis'); ?>
                         </div>
@@ -41,7 +41,7 @@
                         <label for="nama">Nama Lengkap</label>
                         <input type="text" id="nama"
                            class="form-control <?= $validation->getError('nama') ? 'is-invalid' : ''; ?>" name="nama"
-                           placeholder="Your Name" value="<?= old('nama') ?? $oldInput['nama'] ?? '' ?>" required>
+                           placeholder="Your Name" value="<?= esc(old('nama') ?? $oldInput['nama'] ?? '', 'attr') ?>" required>
                         <div class="invalid-feedback">
                            <?= $validation->getError('nama'); ?>
                         </div>
@@ -54,7 +54,7 @@
                               <option value="">--Pilih kelas--</option>
                               <?php foreach ($kelas as $value): ?>
                                  <option value="<?= $value['id_kelas']; ?>" <?= (old('id_kelas') == $value['id_kelas'] || (isset($oldInput) && is_array($oldInput) && isset($oldInput['id_kelas']) && $oldInput['id_kelas'] == $value['id_kelas'])) ? 'selected' : ''; ?>>
-                                    <?= $value['kelas']; ?>
+                                    <?= esc($value['kelas']); ?>
                                  </option>
                               <?php endforeach; ?>
                            </select>
@@ -111,7 +111,7 @@
                         <label for="hp">No HP</label>
                         <input type="number" id="hp" name="no_hp"
                            class="form-control <?= $validation->getError('no_hp') ? 'is-invalid' : ''; ?>"
-                           value="<?= old('no_hp') ?? $oldInput['no_hp'] ?? '' ?>">
+                           value="<?= esc(old('no_hp') ?? $oldInput['no_hp'] ?? '', 'attr') ?>">
                         <div class="invalid-feedback">
                            <?= $validation->getError('no_hp'); ?>
                         </div>
@@ -121,7 +121,7 @@
                         <label for="rfid">RFID Code</label>
                         <input type="text" id="rfid" name="rfid"
                            class="form-control <?= $validation->getError('rfid') ? 'is-invalid' : ''; ?>"
-                           value="<?= old('rfid') ?? $oldInput['rfid'] ?? '' ?>" placeholder="Tap RFID Card here">
+                           value="<?= esc(old('rfid') ?? $oldInput['rfid'] ?? '', 'attr') ?>" placeholder="Tap RFID Card here">
                         <div class="invalid-feedback">
                            <?= $validation->getError('rfid'); ?>
                         </div>
