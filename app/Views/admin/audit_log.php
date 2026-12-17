@@ -36,11 +36,11 @@
                                     ?>
                                         <tr>
                                             <td><small><?= date('d/m/Y H:i', strtotime($l['created_at'])) ?></small></td>
-                                            <td><b><?= $l['username'] ?? 'System' ?></b></td>
-                                            <td><?= $l['aksi'] ?></td>
+                                            <td><b><?= esc($l['username'] ?? 'System') ?></b></td>
+                                            <td><?= esc($l['aksi']) ?></td>
                                             <td><small><?= $oldHtml ?></small></td>
                                             <td><small><?= $newHtml ?></small></td>
-                                            <td><small><?= $l['ip_address'] ?></small></td>
+                                            <td><small><?= esc($l['ip_address']) ?></small></td>
                                         </tr>
                                     <?php endforeach; ?>
                                 </tbody>

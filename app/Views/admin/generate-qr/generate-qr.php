@@ -83,7 +83,7 @@
                         <option value="">--Pilih kelas--</option>
                         <?php foreach ($kelas as $value): ?>
                           <option id="idKelas<?= $value['id_kelas']; ?>" value="<?= $value['id_kelas']; ?>">
-                            <?= $value['kelas']; ?>
+                            <?= esc($value['kelas']); ?>
                           </option>
                         <?php endforeach; ?>
                       </select>
@@ -188,26 +188,24 @@
 <?= $this->section('scripts') ?>
 <script>
   const dataGuru = [
-    <?php foreach ($guru as $value) {
-      echo "{
-              'nama' : `$value[nama_guru]`,
-              'unique_code' : `$value[unique_code]`,
-              'nomor' : `$value[nuptk]`
-            },";
-    }
-    ; ?>
+    <?php foreach ($guru as $value): ?>
+      {
+        'nama': <?= json_encode($value['nama_guru'], JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) ?>,
+        'unique_code': <?= json_encode($value['unique_code'], JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) ?>,
+        'nomor': <?= json_encode($value['nuptk'], JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) ?>
+      },
+    <?php endforeach; ?>
   ];
 
   const dataSiswa = [
-    <?php foreach ($siswa as $value) {
-      echo "{
-              'nama' : `$value[nama_siswa]`,
-              'unique_code' : `$value[unique_code]`,
-              'id_kelas' : `$value[id_kelas]`,
-              'nomor' : `$value[nis]`
-            },";
-    }
-    ; ?>
+    <?php foreach ($siswa as $value): ?>
+      {
+        'nama': <?= json_encode($value['nama_siswa'], JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) ?>,
+        'unique_code': <?= json_encode($value['unique_code'], JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) ?>,
+        'id_kelas': <?= json_encode($value['id_kelas'], JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) ?>,
+        'nomor': <?= json_encode($value['nis'], JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) ?>
+      },
+    <?php endforeach; ?>
   ];
 
   var dataSiswaPerKelas = [];

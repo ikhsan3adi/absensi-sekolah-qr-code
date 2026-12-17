@@ -16,7 +16,7 @@
                             <div class="form-group mt-4">
                                 <label for="school_name">Nama Sekolah</label>
                                 <input type="text" id="school_name" class="form-control <?= invalidFeedback('school_name') ? 'is-invalid' : ''; ?>" name="school_name" placeholder="SMK 1 Indonesia"
-                                    value="<?= $generalSettings->school_name; ?>" required>
+                                    value="<?= esc($generalSettings->school_name, 'attr'); ?>" required>
                                 <div class="invalid-feedback">
                                     <?= invalidFeedback('school_name'); ?>
                                 </div>
@@ -25,7 +25,7 @@
                             <div class="form-group mt-4">
                                 <label for="school_year">Tahun Ajaran</label>
                                 <input type="text" id="school_year" class="form-control <?= invalidFeedback('school_year') ? 'is-invalid' : ''; ?>" name="school_year" placeholder="2024/2025"
-                                    value="<?= $generalSettings->school_year; ?>" required>
+                                    value="<?= esc($generalSettings->school_year, 'attr'); ?>" required>
                                 <div class="invalid-feedback">
                                     <?= invalidFeedback('school_year'); ?>
                                 </div>
@@ -34,14 +34,14 @@
                             <div class="form-group mt-4">
                                 <label for="jam_masuk_limit">Batas Jam Masuk (Siswa dianggap terlambat setelah jam ini)</label>
                                 <input type="time" id="jam_masuk_limit" class="form-control" name="jam_masuk_limit"
-                                    value="<?= $generalSettings->jam_masuk_limit; ?>" required>
+                                    value="<?= esc($generalSettings->jam_masuk_limit, 'attr'); ?>" required>
                                 <small class="text-muted">Format: HH:MM. Contoh: 07:15</small>
                             </div>
 
                             <div class="form-group mt-4">
                                 <label for="jam_pulang_standard">Batas Jam Pulang (Siswa dianggap Alfa setelah jam ini)</label>
                                 <input type="time" id="jam_pulang_standard" class="form-control" name="jam_pulang_standard"
-                                    value="<?= $generalSettings->jam_pulang_standard; ?>" required>
+                                    value="<?= esc($generalSettings->jam_pulang_standard, 'attr'); ?>" required>
                                 <small class="text-muted">Format: HH:MM. Contoh: 14:00</small>
                             </div>
 
@@ -73,7 +73,7 @@
                                     <div class="form-group mt-4">
                                         <label for="copyright">Copyright</label>
                                         <input type="text" id="copyright" class="form-control <?= invalidFeedback('copyright') ? 'is-invalid' : ''; ?>" name="copyright" placeholder="@ 2024 All"
-                                            value="<?= $generalSettings->copyright; ?>" required>
+                                            value="<?= esc($generalSettings->copyright, 'attr'); ?>" required>
                                         <div class="invalid-feedback">
                                             <?= invalidFeedback('copyright'); ?>
                                         </div>

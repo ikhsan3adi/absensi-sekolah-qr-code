@@ -5,7 +5,7 @@
 				<button type="button" class="close" data-dismiss="alert" aria-label="Close">
 					<i class="material-icons">close</i>
 				</button>
-				<?= session('message') ?>
+				<?= esc(session('message')) ?>
 			</div>
 		<?php endif ?>
 
@@ -14,7 +14,7 @@
 				<button type="button" class="close" data-dismiss="alert" aria-label="Close">
 					<i class="material-icons">close</i>
 				</button>
-				<?= session('error') ?>
+				<?= esc(session('error')) ?>
 			</div>
 		<?php endif ?>
 
@@ -24,7 +24,7 @@
 					<i class="material-icons">close</i>
 				</button>
 				<?php foreach (session('errors') as $error) : ?>
-					<span><?= $error ?></span>
+					<span><?= esc($error) ?></span>
 				<?php endforeach ?>
 			</div>
 		<?php endif ?>

@@ -20,7 +20,7 @@
                   <div class="form-group mt-4">
                     <label for="tingkat">Tingkat</label>
                     <input type="text" id="tingkat" class="form-control <?= invalidFeedback('tingkat') ? 'is-invalid' : ''; ?>" name="tingkat" placeholder="'X', 'XI', 'XII'"
-                      value="<?= old('tingkat') ?? $kelas->tingkat ?? '' ?>" required>
+                      value="<?= esc(old('tingkat') ?? $kelas->tingkat ?? '', 'attr') ?>" required>
                     <div class="invalid-feedback">
                       <?= invalidFeedback('tingkat'); ?>
                     </div>
@@ -30,7 +30,7 @@
                   <div class="form-group mt-4">
                     <label for="index_kelas">Index Kelas</label>
                     <input type="text" id="index_kelas" class="form-control <?= invalidFeedback('index_kelas') ? 'is-invalid' : ''; ?>" name="index_kelas" placeholder="'1', '2', 'A'"
-                      value="<?= old('index_kelas') ?? $kelas->index_kelas ?? '' ?>" required>
+                      value="<?= esc(old('index_kelas') ?? $kelas->index_kelas ?? '', 'attr') ?>" required>
                     <div class="invalid-feedback">
                       <?= invalidFeedback('index_kelas'); ?>
                     </div>
@@ -45,7 +45,7 @@
                     <option value="">--Pilih Jurusan--</option>
                     <?php foreach ($jurusan as $value): ?>
                       <option value="<?= $value['id']; ?>" <?= $kelas->id_jurusan == $value['id'] ? 'selected' : ''; ?>>
-                        <?= $value['jurusan']; ?>
+                        <?= esc($value['jurusan']); ?>
                       </option>
                     <?php endforeach; ?>
                   </select>
@@ -59,7 +59,7 @@
                     <option value="">--Pilih Wali Kelas--</option>
                     <?php foreach ($guru as $value): ?>
                       <option value="<?= $value['id_guru']; ?>" <?= $kelas->id_wali_kelas == $value['id_guru'] ? 'selected' : ''; ?>>
-                        <?= $value['nama_guru']; ?> - <?= $value['nuptk']; ?>
+                        <?= esc($value['nama_guru']); ?> - <?= esc($value['nuptk']); ?>
                       </option>
                     <?php endforeach; ?>
                   </select>

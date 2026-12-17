@@ -14,7 +14,7 @@
                         <div class="card-body">
                             <?php if (session()->getFlashdata('success')): ?>
                                 <div class="alert alert-success">
-                                    <?= session()->getFlashdata('success') ?>
+                                    <?= esc(session()->getFlashdata('success')) ?>
                                 </div>
                             <?php endif; ?>
 
@@ -22,7 +22,7 @@
                                 <div class="alert alert-danger">
                                     <ul>
                                         <?php foreach (session()->getFlashdata('errors') as $error): ?>
-                                            <li><?= $error ?></li>
+                                            <li><?= esc($error) ?></li>
                                         <?php endforeach; ?>
                                     </ul>
                                 </div>
@@ -53,7 +53,7 @@
                                         <div class="form-group">
                                             <label id="labelId" class="bmd-label-floating">NIS Siswa</label>
                                             <div class="input-group">
-                                                <input type="text" name="nis" id="nis" class="form-control" required value="<?= old('nis') ?>">
+                                                <input type="text" name="nis" id="nis" class="form-control" required value="<?= esc(old('nis'), 'attr') ?>">
                                                 <div class="input-group-append">
                                                     <button class="btn btn-primary btn-sm my-0" type="button" id="btnCekNis">Verifikasi</button>
                                                 </div>
@@ -74,13 +74,13 @@
                                     <div class="col-md-6">
                                         <div class="form-group">
                                             <label class="label-control">Tanggal Mulai</label>
-                                            <input type="date" name="tanggal_mulai" class="form-control" required value="<?= old('tanggal_mulai', date('Y-m-d')) ?>">
+                                            <input type="date" name="tanggal_mulai" class="form-control" required value="<?= esc(old('tanggal_mulai', date('Y-m-d')), 'attr') ?>">
                                         </div>
                                     </div>
                                     <div class="col-md-6">
                                         <div class="form-group">
                                             <label class="label-control">Tanggal Selesai</label>
-                                            <input type="date" name="tanggal_selesai" class="form-control" required value="<?= old('tanggal_selesai', date('Y-m-d')) ?>">
+                                            <input type="date" name="tanggal_selesai" class="form-control" required value="<?= esc(old('tanggal_selesai', date('Y-m-d')), 'attr') ?>">
                                         </div>
                                     </div>
                                 </div>
@@ -101,7 +101,7 @@
                                     <div class="col-md-12">
                                         <div class="form-group">
                                             <label class="bmd-label-floating">Alasan / Keterangan</label>
-                                            <textarea name="alasan" class="form-control" rows="3" required><?= old('alasan') ?></textarea>
+                                            <textarea name="alasan" class="form-control" rows="3" required><?= esc(old('alasan')) ?></textarea>
                                         </div>
                                     </div>
                                 </div>

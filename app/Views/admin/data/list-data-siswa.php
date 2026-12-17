@@ -19,20 +19,20 @@
                   <td><input type="checkbox" name="checkbox-table" class="checkbox-table" value="<?= $value['id_siswa']; ?>">
                   </td>
                   <td><?= $i; ?></td>
-                  <td><?= $value['nis']; ?></td>
-                  <td><b><?= $value['nama_siswa']; ?></b></td>
-                  <td><?= $value['jenis_kelamin']; ?></td>
-                  <td><?= $value['kelas']; ?></td>
-                  <td><?= $value['no_hp']; ?></td>
+                  <td><?= esc($value['nis']); ?></td>
+                  <td><b><?= esc($value['nama_siswa']); ?></b></td>
+                  <td><?= esc($value['jenis_kelamin']); ?></td>
+                  <td><?= esc($value['kelas']); ?></td>
+                  <td><?= esc($value['no_hp']); ?></td>
                   <td>
                      <span class="badge badge-<?= $value['poin_pelanggaran'] > 0 ? 'warning' : 'default' ?>">
-                        <?= $value['poin_pelanggaran']; ?>
+                        <?= esc($value['poin_pelanggaran']); ?>
                      </span>
                   </td>
                   <td>
                      <div class="d-flex justify-content-center">
                         <a title="Edit" href="<?= base_url('admin/siswa/edit/' . $value['id_siswa']); ?>"
-                           class="btn btn-primary p-2" id="<?= $value['nis']; ?>">
+                           class="btn btn-primary p-2" id="<?= esc($value['nis'], 'attr'); ?>">
                            <i class="material-icons">edit</i>
                         </a>
                         <form action="<?= base_url('admin/siswa/delete/' . $value['id_siswa']); ?>" method="post"
@@ -40,7 +40,7 @@
                            <?= csrf_field(); ?>
                            <input type="hidden" name="_method" value="DELETE">
                            <button title="Delete" onclick="return confirm('Konfirmasi untuk menghapus data');" type="submit"
-                              class="btn btn-danger p-2" id="<?= $value['nis']; ?>">
+                              class="btn btn-danger p-2" id="<?= esc($value['nis'], 'attr'); ?>">
                               <i class="material-icons">delete_forever</i>
                            </button>
                         </form>

@@ -51,7 +51,7 @@
                                     $totalSiswa = count($siswaPerKelas[$key]);
                                     ?>
                                     <option value="<?= $idKelas; ?>">
-                                       <?= "$namaKelas - {$totalSiswa} siswa"; ?>
+                                       <?= esc("$namaKelas - {$totalSiswa} siswa"); ?>
                                     </option>
                                  <?php endforeach; ?>
                               </select>

@@ -9,7 +9,7 @@
                   <div class="pt-3 pl-3 pb-2">
                      <h4><b>Tanggal</b></h4>
                      <input class="form-control" type="date" name="tanggal" id="tanggal"
-                        value="<?= $date; ?>" onchange="getSiswa()">
+                        value="<?= esc($date, 'attr'); ?>" onchange="getSiswa()">
                   </div>
                </div>
             </div>

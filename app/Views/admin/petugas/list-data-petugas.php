@@ -15,8 +15,8 @@
             foreach ($data as $value): ?>
                <tr>
                   <td><?= $i; ?></td>
-                  <td><?= $value['username']; ?></td>
-                  <td><b><?= $value['email']; ?></b></td>
+                  <td><?= esc($value['username']); ?></td>
+                  <td><b><?= esc($value['email']); ?></b></td>
                   <td>
                      <?php foreach (($value['groups'] ?? []) as $g): ?>
                         <?php
@@ -35,7 +35,7 @@
                         <span class="h6 mr-1 my-auto badge badge-primary text-capitalize">Wali Kelas</span>
                      <?php endif; ?>
                   </td>
-                  <td><?= $value['nama_guru'] ?? '-'; ?></td>
+                  <td><?= esc($value['nama_guru'] ?? '-'); ?></td>
                   <td>
                      <?php if (($value['active'] ?? 0) == 1): ?>
                         <span class="badge badge-success">Aktif</span>
@@ -58,14 +58,14 @@
                            <i class="material-icons"><?= ($value['active'] ?? 0) == 1 ? 'block' : 'check_circle'; ?></i>
                         </a>
                         <a href="<?= base_url('admin/petugas/edit/' . $value['id']); ?>" type="button" class="btn btn-info p-2"
-                           id="<?= $value['username']; ?>">
+                           id="<?= esc($value['username'], 'attr'); ?>">
                            <i class="material-icons">edit</i>
                         </a>
                         <form action="<?= base_url('admin/petugas/delete/' . $value['id']); ?>" method="post" class="d-inline">
                            <?= csrf_field(); ?>
                            <input type="hidden" name="_method" value="DELETE">
                            <button onclick="return confirm('Konfirmasi untuk menghapus data');" type="submit"
-                              class="btn btn-danger p-2" id="<?= $value['username']; ?>">
+                              class="btn btn-danger p-2" id="<?= esc($value['username'], 'attr'); ?>">
                               <i class="material-icons">delete_forever</i>
                               Delete
                            </button>

@@ -34,7 +34,7 @@
                                     name="email"
                                     inputmode="email"
                                     autocomplete="email"
-                                    value="<?= old('email') ?>"
+                                    value="<?= esc(old('email'), 'attr') ?>"
                                     required>
                                  <div class="invalid-feedback">
                                     <?= session('errors.login') ?>

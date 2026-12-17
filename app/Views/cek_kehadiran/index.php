@@ -22,11 +22,11 @@
                                 <?= csrf_field() ?>
                                 <div class="form-group mt-3">
                                     <label class="bmd-label-floating">NIS Siswa</label>
-                                    <input type="text" name="nis" class="form-control" required value="<?= old('nis') ?>">
+                                    <input type="text" name="nis" class="form-control" required value="<?= esc(old('nis')) ?>">
                                 </div>
                                 <div class="form-group mt-4">
                                     <label class="bmd-label-floating">Nomor HP Orang Tua (Terdaftar)</label>
-                                    <input type="text" name="no_hp" class="form-control" required value="<?= old('no_hp') ?>">
+                                    <input type="text" name="no_hp" class="form-control" required value="<?= esc(old('no_hp')) ?>">
                                     <small class="text-muted">Gunakan nomor yang sama dengan yang menerima notifikasi WA.</small>
                                 </div>
                                 <button type="submit" class="btn btn-primary btn-block mt-4">Lihat Riwayat</button>

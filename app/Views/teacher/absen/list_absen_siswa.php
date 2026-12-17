@@ -43,19 +43,19 @@
                         ?>
                         <tr>
                             <td><?= $no; ?></td>
-                            <td><?= $value['nis']; ?></td>
-                            <td><b><?= $value['nama_siswa']; ?></b></td>
+                            <td><?= esc($value['nis']); ?></td>
+                            <td><b><?= esc($value['nama_siswa']); ?></b></td>
                             <td>
                                 <p class="p-2 my-auto w-100 badge badge-<?= $kehadiran['color']; ?> text-center">
                                     <b><?= $kehadiran['text']; ?></b>
                                 </p>
                             </td>
-                            <td><b><?= $value['jam_masuk'] ?? '-'; ?></b></td>
-                            <td><b><?= $value['jam_keluar'] ?? '-'; ?></b></td>
-                            <td><?= $value['keterangan'] ?? '-'; ?></td>
+                            <td><b><?= esc($value['jam_masuk'] ?? '-'); ?></b></td>
+                            <td><b><?= esc($value['jam_keluar'] ?? '-'); ?></b></td>
+                            <td><?= esc($value['keterangan'] ?? '-'); ?></td>
                             <td>
                                 <button data-toggle="modal" data-target="#ubahModal" onclick="getDataKehadiran(<?= $value['id_presensi'] ?? '-1'; ?>, <?= $value['id_siswa']; ?>)" class="btn btn-info p-2"
-                                    id="<?= $value['nis']; ?>">
+                                    id="<?= esc($value['nis'], 'attr'); ?>">
                                     <i class="material-icons">edit</i>
                                     Edit
                                 </button>

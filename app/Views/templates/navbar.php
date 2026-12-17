@@ -2,7 +2,7 @@
 <nav class="navbar navbar-expand-lg navbar-transparent navbar-absolute fixed-top">
    <div class="container-fluid">
       <div class="navbar-wrapper">
-         <p class="navbar-brand my-auto"><b><?= $title; ?></b></p>
+         <p class="navbar-brand my-auto"><b><?= esc($title); ?></b></p>
       </div>
       <button class="navbar-toggler" type="button" data-toggle="collapse" aria-controls="navigation-index" aria-expanded="false" aria-label="Toggle navigation">
          <span class="sr-only">Toggle navigation</span>
@@ -47,11 +47,11 @@
                   <p class="d-lg-none d-md-block">
                      Account
                   </p>
-                  <span>User : <?= user()->username; ?></span>
+                  <span>User : <?= esc(user()->username); ?></span>
                </a>
                <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownProfile">
                   <a class="dropdown-item" href="#">
-                     Email: <?= user()->email; ?>
+                     Email: <?= esc(user()->email); ?>
                   </a>
                   <div class="dropdown-item">
                      <div>Role:</div>

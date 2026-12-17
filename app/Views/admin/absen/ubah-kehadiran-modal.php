@@ -25,15 +25,15 @@
          <div class="row mb-2">
             <div class="col">
                <label for="jamMasuk">Jam masuk</label>
-               <input class="form-control" type="time" name="jam_masuk" id="jamMasuk" value="<?= $presensi['jam_masuk'] ?? ''; ?>">
+               <input class="form-control" type="time" name="jam_masuk" id="jamMasuk" value="<?= esc($presensi['jam_masuk'] ?? '', 'attr'); ?>">
             </div>
             <div class="col">
                <label for="jamKeluar">Jam keluar</label>
-               <input class="form-control" type="time" name="jam_keluar" id="jamKeluar" value="<?= $presensi['jam_keluar'] ?? ''; ?>">
+               <input class="form-control" type="time" name="jam_keluar" id="jamKeluar" value="<?= esc($presensi['jam_keluar'] ?? '', 'attr'); ?>">
             </div>
          </div>
          <label for="keterangan">Keterangan</label>
-         <textarea id="keterangan" name="keterangan" class="custom-select"><?= trim($presensi['keterangan'] ?? ''); ?></textarea>
+         <textarea id="keterangan" name="keterangan" class="custom-select"><?= esc(trim($presensi['keterangan'] ?? '')); ?></textarea>
       </form>
    </div>
 </div>

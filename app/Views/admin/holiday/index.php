@@ -121,7 +121,7 @@
                                                 </td>
                                                 <td><?= $index + 1 ?></td>
                                                 <td><b><?= date('d/m/Y', strtotime($h['tanggal'])) ?></b></td>
-                                                <td><?= $h['keterangan'] ?></td>
+                                                <td><?= esc($h['keterangan']) ?></td>
                                                 <td>
                                                     <button type="button" class="btn btn-danger btn-link btn-sm btn-delete-single" data-id="<?= $h['id'] ?>">
                                                         <i class="material-icons">delete</i>

@@ -10,7 +10,7 @@
          </ul>
       </nav>
       <div class="copyright float-right">
-         <?= $generalSettings->copyright; ?>
+         <?= esc($generalSettings->copyright); ?>
       </div>
    </div>
 </footer>

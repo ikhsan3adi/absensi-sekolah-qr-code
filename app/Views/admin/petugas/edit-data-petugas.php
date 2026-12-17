@@ -31,7 +31,7 @@
                      <div class="form-group mt-4">
                         <label for="username">Username</label>
                         <input type="text" id="username" class="form-control <?= $validation->getError('username') ? 'is-invalid' : ''; ?>" name="username" placeholder="username123"
-                           value="<?= old('username') ?? $oldInput['username'] ?? $data['username'] ?>">
+                           value="<?= esc(old('username') ?? $oldInput['username'] ?? $data['username'], 'attr') ?>">
                         <div class="invalid-feedback">
                            <?= $validation->getError('username'); ?>
                         </div>
@@ -40,7 +40,7 @@
                      <div class="form-group mt-4">
                         <label for="email">Email</label>
                         <input type="email" id="email" class="form-control <?= $validation->getError('email') ? 'is-invalid' : ''; ?>" name="email" placeholder="email@example.com"
-                           value="<?= old('email') ?? $oldInput['email'] ?? $data['email'] ?>">
+                           value="<?= esc(old('email') ?? $oldInput['email'] ?? $data['email'], 'attr') ?>">
                         <div class="invalid-feedback">
                            <?= $validation->getError('email'); ?>
                         </div>
@@ -74,7 +74,7 @@
                            <select class="custom-select" id="id_guru" name="id_guru">
                               <option value="">--Pilih Guru--</option>
                               <?php foreach ($guru as $g): ?>
-                                 <option value="<?= $g['id_guru']; ?>" <?= (old('id_guru') ?? $data['id_guru']) == $g['id_guru'] ? 'selected' : ''; ?>><?= $g['nama_guru']; ?></option>
+                                 <option value="<?= $g['id_guru']; ?>" <?= (old('id_guru') ?? $data['id_guru']) == $g['id_guru'] ? 'selected' : ''; ?>><?= esc($g['nama_guru']); ?></option>
                               <?php endforeach; ?>
                            </select>
                         </div>

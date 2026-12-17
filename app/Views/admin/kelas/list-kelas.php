@@ -13,10 +13,10 @@
       foreach ($data as $value): ?>
         <tr>
           <td><?= $i; ?></td>
-          <td><b><?= $value['tingkat']; ?></b></td>
-          <td><?= $value['jurusan']; ?></td>
-          <td><?= $value['index_kelas']; ?></td>
-          <td title="<?= $value['nuptk_wali_kelas']; ?>"><?= $value['nama_wali_kelas'] ?? '-'; ?></td>
+          <td><b><?= esc($value['tingkat']); ?></b></td>
+          <td><?= esc($value['jurusan']); ?></td>
+          <td><?= esc($value['index_kelas']); ?></td>
+          <td title="<?= esc($value['nuptk_wali_kelas'], 'attr'); ?>"><?= esc($value['nama_wali_kelas'] ?? '-'); ?></td>
           <td>
             <a href="<?= base_url('admin/kelas/edit/' . $value['id_kelas']); ?>" type="button" class="btn btn-primary p-2" id="<?= $value['id_kelas']; ?>">
               <i class="material-icons">edit</i>

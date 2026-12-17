@@ -15,20 +15,20 @@
             foreach ($data as $value) : ?>
                <tr>
                   <td><?= $i; ?></td>
-                  <td><?= $value['nuptk']; ?></td>
-                  <td><b><?= $value['nama_guru']; ?></b></td>
-                  <td><?= $value['jenis_kelamin']; ?></td>
-                  <td><?= $value['no_hp']; ?></td>
-                  <td><?= $value['alamat']; ?></td>
+                  <td><?= esc($value['nuptk']); ?></td>
+                  <td><b><?= esc($value['nama_guru']); ?></b></td>
+                  <td><?= esc($value['jenis_kelamin']); ?></td>
+                  <td><?= esc($value['no_hp']); ?></td>
+                  <td><?= esc($value['alamat']); ?></td>
                   <td>
                       <div class="d-flex justify-content-center">
-                         <a title="Edit" href="<?= base_url('admin/guru/edit/' . $value['id_guru']); ?>" class="btn btn-success p-2" id="<?= $value['nuptk']; ?>">
+                         <a title="Edit" href="<?= base_url('admin/guru/edit/' . $value['id_guru']); ?>" class="btn btn-success p-2" id="<?= esc($value['nuptk'], 'attr'); ?>">
                             <i class="material-icons">edit</i>
                          </a>
                          <form action="<?= base_url('admin/guru/delete/' . $value['id_guru']); ?>" method="post" class="d-inline">
                             <?= csrf_field(); ?>
                             <input type="hidden" name="_method" value="DELETE">
-                            <button title="Delete" onclick="return confirm('Konfirmasi untuk menghapus data');" type="submit" class="btn btn-danger p-2" id="<?= $value['nuptk']; ?>">
+                            <button title="Delete" onclick="return confirm('Konfirmasi untuk menghapus data');" type="submit" class="btn btn-danger p-2" id="<?= esc($value['nuptk'], 'attr'); ?>">
                                <i class="material-icons">delete_forever</i>
                             </button>
                          </form>

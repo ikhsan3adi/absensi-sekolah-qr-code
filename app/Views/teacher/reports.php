@@ -7,7 +7,7 @@
                 <div class="card">
                     <div class="card-header card-header-primary">
                         <h4 class="card-title"><b>Generate Laporan Kelas
-                                <?= $kelas['kelas']; ?></b></h4>
+                                <?= esc($kelas['kelas']); ?></b></h4>
                         <p class="card-category">Pilih bulan untuk mendownload laporan presensi</p>
                     </div>
                     <div class="card-body">

@@ -6,7 +6,7 @@ if ($session->getFlashdata('error')) : ?>
             <button type="button" class="close" data-dismiss="alert" aria-label="Close">
                 <i class="material-icons">close</i>
             </button>
-            <?= $session->getFlashdata('error'); ?>
+            <?= esc($session->getFlashdata('error')); ?>
         </div>
     </div>
 
@@ -16,7 +16,7 @@ if ($session->getFlashdata('error')) : ?>
             <button type="button" class="close" data-dismiss="alert" aria-label="Close">
                 <i class="material-icons">close</i>
             </button>
-            <?= $session->getFlashdata('success'); ?>
+            <?= esc($session->getFlashdata('success')); ?>
         </div>
     </div>
 <?php endif; ?>

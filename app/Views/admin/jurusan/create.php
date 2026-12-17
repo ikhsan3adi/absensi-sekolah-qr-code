@@ -15,7 +15,7 @@
               <?= csrf_field() ?>
               <div class="form-group mt-4">
                 <label for="jurusan">Nama jurusan</label>
-                <input type="text" id="jurusan" class="form-control <?= invalidFeedback('jurusan') ? 'is-invalid' : ''; ?>" name="jurusan" placeholder="IPA, IPS" , value="<?= old('jurusan'); ?>" required>
+                <input type="text" id="jurusan" class="form-control <?= invalidFeedback('jurusan') ? 'is-invalid' : ''; ?>" name="jurusan" placeholder="IPA, IPS" , value="<?= esc(old('jurusan'), 'attr'); ?>" required>
                 <div class="invalid-feedback">
                   <?= invalidFeedback('jurusan'); ?>
                 </div>

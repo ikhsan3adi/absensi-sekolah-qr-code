@@ -25,7 +25,7 @@
             <div class="card">
                <div class="card-header card-header-primary">
                   <h4 class="card-title"><b>Daftar Siswa</b></h4>
-                  <p class="card-category">Angkatan <?= $generalSettings->school_year; ?></p>
+                  <p class="card-category">Angkatan <?= esc($generalSettings->school_year); ?></p>
                </div>
                <div class="card-body">
                   <div class="row mb-3 pt-2">
@@ -35,7 +35,7 @@
                            <select name="kelas" id="filterKelasSiswa" class="custom-select">
                               <option value="">-- Semua Tingkat --</option>
                               <?php foreach ($tingkat as $value): ?>
-                                 <option value="<?= $value['tingkat']; ?>"><?= $value['tingkat']; ?></option>
+                                 <option value="<?= esc($value['tingkat'], 'attr'); ?>"><?= esc($value['tingkat']); ?></option>
                               <?php endforeach; ?>
                            </select>
                         </div>
@@ -46,7 +46,7 @@
                            <select name="jurusan" id="filterJurusanSiswa" class="custom-select">
                               <option value="">-- Semua Jurusan --</option>
                               <?php foreach ($jurusan as $value): ?>
-                                 <option value="<?= $value['jurusan']; ?>"><?= $value['jurusan']; ?></option>
+                                 <option value="<?= esc($value['jurusan'], 'attr'); ?>"><?= esc($value['jurusan']); ?></option>
                               <?php endforeach; ?>
                            </select>
                         </div>
@@ -57,7 +57,7 @@
                            <select name="index" id="filterIndexSiswa" class="custom-select">
                               <option value="">-- Semua Indeks --</option>
                               <?php foreach ($index_kelas as $value): ?>
-                                 <option value="<?= $value['index_kelas']; ?>"><?= $value['index_kelas']; ?></option>
+                                 <option value="<?= esc($value['index_kelas'], 'attr'); ?>"><?= esc($value['index_kelas']); ?></option>
                               <?php endforeach; ?>
                            </select>
                         </div>

@@ -98,7 +98,7 @@ $showSectionHeaders = ($hasTeacherSection && $hasAdminSection);
       <a class="simple-text logo-normal">
          <b><?= $roleLabel; ?></b>
          <br>
-         <small><?= $generalSettings->school_name; ?></small>
+         <small><?= esc($generalSettings->school_name); ?></small>
       </a>
    </div>
    <div class="sidebar-wrapper">

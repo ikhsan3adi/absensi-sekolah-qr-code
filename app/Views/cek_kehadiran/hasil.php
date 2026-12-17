@@ -55,8 +55,8 @@
                             <div class="row mb-4">
                                 <div class="col-md-6">
                                     <table class="table table-borderless">
-                                        <tr><td>NIS</td><td>: <b><?= $siswa['nis'] ?></b></td></tr>
-                                        <tr><td>Nama</td><td>: <b><?= $siswa['nama_siswa'] ?></b></td></tr>
+                                        <tr><td>NIS</td><td>: <b><?= esc($siswa['nis']) ?></b></td></tr>
+                                        <tr><td>Nama</td><td>: <b><?= esc($siswa['nama_siswa']) ?></b></td></tr>
                                         <tr><td>Poin Pelanggaran</td><td>: <span class="badge badge-warning"><?= $siswa['poin_pelanggaran'] ?> Poin</span></td></tr>
                                     </table>
                                 </div>
@@ -89,8 +89,8 @@
                                         <?php foreach ($history as $h): ?>
                                             <tr>
                                                 <td><span style="display:none"><?= $h['tanggal'] ?></span><?= date('d/m/Y', strtotime($h['tanggal'])) ?></td>
-                                                <td><?= $h['jam_masuk'] ?? '-' ?></td>
-                                                <td><?= $h['jam_keluar'] ?? '-' ?></td>
+                                                <td><?= esc($h['jam_masuk'] ?? '-') ?></td>
+                                                <td><?= esc($h['jam_keluar'] ?? '-') ?></td>
                                                 <td>
                                                     <?php 
                                                         $status = 'Hadir'; $cls = 'success';
@@ -104,7 +104,7 @@
                                                     <?php if($h['menit_keterlambatan'] > 0): ?>
                                                         <small class="text-danger">Terlambat <?= $h['menit_keterlambatan'] ?> mnt</small>
                                                     <?php else: ?>
-                                                        <?= $h['keterangan'] ?>
+                                                        <?= esc($h['keterangan']) ?>
                                                     <?php endif; ?>
                                                 </td>
                                             </tr>

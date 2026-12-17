@@ -32,7 +32,7 @@
                             </div>
                             <p class="card-category">Kelas Anda</p>
                             <h3 class="card-title">
-                                <?= $kelas['tingkat'] . ' ' . $kelas['jurusan'] . ' ' . $kelas['index_kelas']; ?>
+                                <?= esc($kelas['tingkat'] . ' ' . $kelas['jurusan'] . ' ' . $kelas['index_kelas']); ?>
                             </h3>
                         </div>
                         <div class="card-footer">
@@ -107,8 +107,8 @@
                                     <?php endif; ?>
                                     <?php foreach ($topLateStudents as $ls): ?>
                                         <tr>
-                                            <td><?= $ls['nis'] ?></td>
-                                            <td><b><?= $ls['nama_siswa'] ?></b></td>
+                                            <td><?= esc($ls['nis']) ?></td>
+                                            <td><b><?= esc($ls['nama_siswa']) ?></b></td>
                                             <td><span class="badge badge-warning"><?= $ls['poin_pelanggaran'] ?></span></td>
                                         </tr>
                                     <?php endforeach; ?>
@@ -138,7 +138,7 @@
                                     <?php endif; ?>
                                     <?php foreach ($absenteeAlerts as $aa): ?>
                                         <tr>
-                                            <td><b><?= $aa['nama_siswa'] ?></b><br><small><?= $aa['nis'] ?></small></td>
+                                            <td><b><?= esc($aa['nama_siswa']) ?></b><br><small><?= esc($aa['nis']) ?></small></td>
                                             <td><span class="badge badge-danger">Alfa <?= $aa['days_count'] ?> Hari</span></td>
                                         </tr>
                                     <?php endforeach; ?>
