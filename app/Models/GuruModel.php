@@ -45,7 +45,7 @@ class GuruModel extends Model
          'jenis_kelamin' => $jenisKelamin,
          'alamat' => $alamat,
          'no_hp' => $noHp,
-         'unique_code' => sha1($nama . md5($nuptk . $nama . $noHp)) . substr(sha1($nuptk . rand(0, 100)), 0, 24),
+         'unique_code' => generateSecureToken(),
          'rfid_code' => $rfid
       ]);
    }
@@ -124,7 +124,7 @@ class GuruModel extends Model
                $data['nama_guru'] = getCSVInputValue($item, 'nama_guru');
                $data['alamat'] = getCSVInputValue($item, 'alamat');
                $data['no_hp'] = getCSVInputValue($item, 'no_hp');
-               $data['unique_code'] = sha1($data['nama_guru'] . md5($data['nuptk'] . $data['nama_guru'] . $data['no_hp'])) . substr(sha1($data['nuptk'] . rand(0, 100)), 0, 24);
+               $data['unique_code'] = generateSecureToken();
 
                if (empty($data['nuptk']) || empty($data['nama_guru'])) {
                   return ['status' => 'error', 'message' => 'NUPTK dan Nama Guru wajib diisi'];

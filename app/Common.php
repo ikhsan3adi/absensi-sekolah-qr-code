@@ -262,6 +262,14 @@ if (!function_exists('generateToken')) {
     }
 }
 
+//generate cryptographically secure credential token
+if (!function_exists('generateSecureToken')) {
+    function generateSecureToken(int $bytes = 16)
+    {
+        return bin2hex(random_bytes($bytes));
+    }
+}
+
 //current full url
 if (!function_exists('currentFullURL')) {
     function currentFullURL()
