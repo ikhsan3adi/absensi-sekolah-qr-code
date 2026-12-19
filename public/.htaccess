@@ -23,6 +23,11 @@ Options All -Indexes
 	# These files are only served through the protected admin/perizinan/bukti route.
 	RewriteRule ^uploads/perizinan/ - [F,L]
 
+	# Block direct access to legacy QR code files.
+	# QR codes are stored outside the web root and served through the protected qr routes.
+	RewriteRule ^uploads/qr- - [F,L]
+	RewriteRule ^uploads/qrcode-.*\.zip$ - [F,L,NC]
+
 	# Never execute files from the uploads directory as PHP.
 	RewriteRule ^uploads/.*\.(?:php|phtml|phar)$ - [F,L,NC]
 
