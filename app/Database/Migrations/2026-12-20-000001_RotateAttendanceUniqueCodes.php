@@ -20,16 +20,9 @@ class RotateAttendanceUniqueCodes extends Migration
             $rows = $this->db->table($table)->select($key)->get();
 
             foreach ($rows->getResultArray() as $row) {
-                do {
-                    $token = bin2hex(random_bytes(16));
-                    $exists = $this->db->table($table)
-                        ->where('unique_code', $token)
-                        ->countAllResults() > 0;
-                } while ($exists);
-
                 $this->db->table($table)
                     ->where($key, $row[$key])
-                    ->update(['unique_code' => $token]);
+                    ->update(['unique_code' => generateSecureToken()]);
             }
         }
     }
