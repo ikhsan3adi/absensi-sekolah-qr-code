@@ -141,7 +141,7 @@ class QRGenerator extends BaseController
    public function generate($nama, $nomor, $unique_code)
    {
       $fileExt = $this->writer instanceof SvgWriter ? 'svg' : 'png';
-      $filename = bin2hex(random_bytes(16)) . ".$fileExt";
+      $filename = sha1($unique_code) . ".$fileExt";
 
       // set qr code data
       $this->qrCode->setData($unique_code);
@@ -260,9 +260,12 @@ class QRGenerator extends BaseController
          }
       }
 
-      $this->qrCodeFilePath .= "qr-siswa/" . ($kelas ? "{$kelas}/" : '');
+      $siswaModel = new SiswaModel();
+      $siswaList  = $kelas
+         ? $siswaModel->getSiswaByKelas($idKelas)
+         : $siswaModel->getAllSiswaWithKelas();
 
-      if (!file_exists($this->qrCodeFilePath) || count(glob($this->qrCodeFilePath . '*')) === 0) {
+      if (empty($siswaList)) {
          session()->setFlashdata([
             'msg' => 'QR Code tidak ditemukan, generate qr terlebih dahulu',
             'error' => true
@@ -270,10 +273,51 @@ class QRGenerator extends BaseController
          return redirect()->back();
       }
 
-      try {
-         $output = $this->getTempArchivePath('qrcode-siswa' . ($kelas ? "_{$kelas}" : '') . '.zip');
+      $fileExt  = $this->writer instanceof SvgWriter ? 'svg' : 'png';
+      $entries  = [];
+      $slugCache = [];
 
-         $this->zipFolder($this->qrCodeFilePath, $output);
+      foreach ($siswaList as $siswa) {
+         $idKelasSiswa = $siswa['id_kelas'];
+         if (!isset($slugCache[$idKelasSiswa])) {
+            $slugCache[$idKelasSiswa] = $this->getKelasJurusanSlug($idKelasSiswa) ?? 'tmp';
+         }
+         $kelasSlug = $slugCache[$idKelasSiswa];
+
+         $diskPath = self::STORAGE_PATH . "qr-siswa/{$kelasSlug}/" . sha1($siswa['unique_code']) . ".$fileExt";
+         if (!file_exists($diskPath)) {
+            continue;
+         }
+
+         $archiveName = ($kelas ? '' : "{$kelasSlug}/")
+            . url_title($siswa['nama_siswa'], lowercase: true) . '_'
+            . url_title($siswa['nis'], lowercase: true) . ".$fileExt";
+
+         $entries[$diskPath] = $archiveName;
+      }
+
+      if (empty($entries)) {
+         session()->setFlashdata([
+            'msg' => 'QR Code tidak ditemukan, generate qr terlebih dahulu',
+            'error' => true
+         ]);
+         return redirect()->back();
+      }
+
+      if (!$kelas) {
+         foreach (glob(self::STORAGE_PATH . "qr-siswa/*/*.$fileExt") as $file) {
+            if (!isset($entries[$file])) {
+               @unlink($file);
+            }
+         }
+      }
+
+      try {
+         $output = $this->getTempArchivePath('qrcode-siswa');
+
+         $this->zipEntries($entries, $output);
+
+         register_shutdown_function(static fn () => @unlink($output));
 
          return $this->response->download($output, null, true);
       } catch (\Throwable $th) {
@@ -287,9 +331,22 @@ class QRGenerator extends BaseController
 
    public function downloadAllQrGuru()
    {
-      $this->qrCodeFilePath .= 'qr-guru/';
+      $fileExt = $this->writer instanceof SvgWriter ? 'svg' : 'png';
+      $entries = [];
 
-      if (!file_exists($this->qrCodeFilePath) || count(glob($this->qrCodeFilePath . '*')) === 0) {
+      foreach ((new GuruModel())->getAllGuru() as $guru) {
+         $diskPath = self::STORAGE_PATH . 'qr-guru/' . sha1($guru['unique_code']) . ".$fileExt";
+         if (!file_exists($diskPath)) {
+            continue;
+         }
+
+         $archiveName = url_title($guru['nama_guru'], lowercase: true) . '_'
+            . url_title($guru['nuptk'], lowercase: true) . ".$fileExt";
+
+         $entries[$diskPath] = $archiveName;
+      }
+
+      if (empty($entries)) {
          session()->setFlashdata([
             'msg' => 'QR Code tidak ditemukan, generate qr terlebih dahulu',
             'error' => true
@@ -297,10 +354,18 @@ class QRGenerator extends BaseController
          return redirect()->back();
       }
 
-      try {
-         $output = $this->getTempArchivePath('qrcode-guru.zip');
+      foreach (glob(self::STORAGE_PATH . "qr-guru/*.$fileExt") as $file) {
+         if (!isset($entries[$file])) {
+            @unlink($file);
+         }
+      }
 
-         $this->zipFolder($this->qrCodeFilePath, $output);
+      try {
+         $output = $this->getTempArchivePath('qrcode-guru');
+
+         $this->zipEntries($entries, $output);
+
+         register_shutdown_function(static fn () => @unlink($output));
 
          return $this->response->download($output, null, true);
       } catch (\Throwable $th) {
@@ -312,45 +377,26 @@ class QRGenerator extends BaseController
       }
    }
 
-   private function zipFolder(string $folder, string $output)
+   private function zipEntries(array $entries, string $output)
    {
       $zip = new \ZipArchive;
       $zip->open($output, \ZipArchive::CREATE | \ZipArchive::OVERWRITE);
 
-      // Create recursive directory iterator
-      /** @var \SplFileInfo[] $files */
-      $files = new \RecursiveIteratorIterator(
-         new \RecursiveDirectoryIterator($folder),
-         \RecursiveIteratorIterator::LEAVES_ONLY
-      );
-
-      foreach ($files as $file) {
-         // Skip directories (they would be added automatically)
-         if (!$file->isDir()) {
-            // Get real and relative path for current file
-            $filePath = $file->getRealPath();
-            $folderLength = strlen($folder);
-            if ($folder[$folderLength - 1] === DIRECTORY_SEPARATOR) {
-               $relativePath = substr($filePath, $folderLength);
-            } else {
-               $relativePath = substr($filePath, $folderLength + 1);
-            }
-
-            // Add current file to archive
-            $zip->addFile($filePath, $relativePath);
-         }
+      foreach ($entries as $diskPath => $archiveName) {
+         $zip->addFile($diskPath, $archiveName);
       }
+
       $zip->close();
    }
 
-   protected function getTempArchivePath(string $filename): string
+   protected function getTempArchivePath(string $prefix): string
    {
       $dir = self::STORAGE_PATH . 'tmp' . DIRECTORY_SEPARATOR;
       if (!file_exists($dir)) {
          mkdir($dir, 0755, true);
       }
 
-      return $dir . $filename;
+      return $dir . $prefix . '_' . bin2hex(random_bytes(8)) . '.zip';
    }
 
    protected function toDataUri(string $filePath): string
@@ -409,12 +455,15 @@ class QRGenerator extends BaseController
             unique_code: $siswa['unique_code'],
          );
 
+         $dataUri = $this->toDataUri($filePath);
+         @unlink($filePath);
+
           $items[] = [
              'nama' => $siswa['nama_siswa'],
              'nomor' => $siswa['nis'],
              'nomor_label' => 'NIS',
              'kelas' => $siswa['kelas'] ?? ($kelas->kelas ?? ''),
-             'qr_url' => $this->toDataUri($filePath),
+             'qr_url' => $dataUri,
           ];
        }
 
@@ -456,13 +505,16 @@ class QRGenerator extends BaseController
          unique_code: $siswa['unique_code'],
       );
 
+      $dataUri = $this->toDataUri($filePath);
+      @unlink($filePath);
+
       $items = [];
       $items[] = [
          'nama' => $siswa['nama_siswa'],
          'nomor' => $siswa['nis'],
          'nomor_label' => 'NIS',
          'kelas' => '',
-         'qr_url' => $this->toDataUri($filePath),
+         'qr_url' => $dataUri,
       ];
 
       $data = [
@@ -532,12 +584,15 @@ class QRGenerator extends BaseController
               unique_code: $guru['unique_code'],
            );
 
+           $dataUri = $this->toDataUri($filePath);
+           @unlink($filePath);
+
           $items[] = [
              'nama' => $guru['nama_guru'],
              'nomor' => $guru['nuptk'],
              'nomor_label' => 'NUPTK',
              'kelas' => '',
-             'qr_url' => $this->toDataUri($filePath),
+             'qr_url' => $dataUri,
           ];
        }
 
