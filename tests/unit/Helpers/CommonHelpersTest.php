@@ -291,6 +291,26 @@ final class CommonHelpersTest extends CIUnitTestCase
         $this->assertStringContainsString('-', $token);
     }
 
+    public function testGenerateSecureTokenReturnsHexString(): void
+    {
+        $token = generateSecureToken();
+
+        $this->assertIsString($token);
+        $this->assertMatchesRegularExpression('/^[0-9a-f]{32}$/', $token);
+    }
+
+    public function testGenerateSecureTokenRespectsByteLength(): void
+    {
+        $token = generateSecureToken(8);
+
+        $this->assertMatchesRegularExpression('/^[0-9a-f]{16}$/', $token);
+    }
+
+    public function testGenerateSecureTokenGeneratesUniqueTokens(): void
+    {
+        $this->assertNotEquals(generateSecureToken(), generateSecureToken());
+    }
+
     // =====================================================
     // TESTS FOR countItems()
     // =====================================================

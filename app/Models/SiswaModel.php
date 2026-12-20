@@ -93,7 +93,7 @@ class SiswaModel extends Model
          'id_kelas' => $idKelas,
          'jenis_kelamin' => $jenisKelamin,
          'no_hp' => $noHp,
-         'unique_code' => generateToken(),
+         'unique_code' => generateSecureToken(),
          'rfid_code' => $rfid
       ]);
    }
@@ -192,7 +192,7 @@ class SiswaModel extends Model
                $data['nama_siswa'] = getCSVInputValue($item, 'nama_siswa');
                $data['id_kelas'] = getCSVInputValue($item, 'id_kelas');
                $data['no_hp'] = getCSVInputValue($item, 'no_hp');
-               $data['unique_code'] = generateToken();
+               $data['unique_code'] = generateSecureToken();
 
                if (empty($data['nis']) || empty($data['nama_siswa']) || empty($data['id_kelas'])) {
                   return ['status' => 'error', 'message' => 'NIS, Nama, dan Kelas wajib diisi'];
