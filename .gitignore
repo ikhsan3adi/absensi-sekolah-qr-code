@@ -60,6 +60,8 @@ writable/session/*
 writable/uploads/*
 !writable/uploads/index.html
 
+writable/qr/*
+
 writable/debugbar/*
 
 php_errors.log

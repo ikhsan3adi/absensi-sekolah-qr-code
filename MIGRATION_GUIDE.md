@@ -334,6 +334,18 @@ php spark migrate:rollback -all
 php spark migrate:rollback -b 3
 ```
 
+## Catatan Upgrade
+
+### Hapus file QR lama dari direktori publik
+
+Mulai versi ini, QR code presensi disimpan di `writable/qr/` (di luar web root) dan hanya disajikan lewat route terproteksi. File QR lama yang masih berada di `public/uploads/qr-guru/`, `public/uploads/qr-siswa/`, dan arsip `public/uploads/qrcode-*.zip` harus dihapus saat upgrade. Aturan `.htaccess`/vhost Apache sudah memblokir akses langsung, tetapi pada server non-Apache (mis. Nginx) file tersebut tetap dapat diakses tanpa langkah manual ini:
+
+```bash
+rm -rf public/uploads/qr-guru public/uploads/qr-siswa public/uploads/qrcode-*.zip
+```
+
+Kode QR yang sudah dicetak sebelumnya tetap perlu dicetak ulang setelah rotasi kredensial.
+
 ## Troubleshooting
 
 ### Error: Unknown column 'email' in 'where clause'
