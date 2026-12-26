@@ -81,6 +81,24 @@ class PresensiGuruModel extends Model implements PresensiInterface
          ->getResultArray();
    }
 
+   /**
+    * @return array<int, array<string, string|null>> [id_guru => [tanggal => id_kehadiran]]
+    */
+   public function getKehadiranPerTanggal(string $mulai, string $selesai): array
+   {
+      $presensi = $this->db->table('tb_presensi_guru')
+         ->select('id_guru, tanggal, id_kehadiran')
+         ->where('tanggal >=', $mulai)
+         ->where('tanggal <=', $selesai)
+         ->get()
+         ->getResultArray();
+
+      return array_reduce($presensi, function ($hasil, $p) {
+         $hasil[$p['id_guru']][$p['tanggal']] = $p['id_kehadiran'];
+         return $hasil;
+      }, []);
+   }
+
    public function getPresensiByKehadiran(string $idKehadiran, $tanggal)
    {
       $this->join(

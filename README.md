@@ -48,7 +48,7 @@ Aplikasi Web Sistem Absensi Sekolah adalah sebuah proyek yang bertujuan untuk me
 - **Tambah, Ubah, Hapus(CRUD) data siswa/guru.**
 - **Tambah, Ubah, Hapus(CRUD) data kelas.**
 - **Lihat, Tambah, Ubah, Hapus(CRUD) data petugas.** (khusus petugas yang login sebagai **`superadmin`**).
-- **Generate Laporan.** Generate laporan dalam bentuk pdf.
+- **Generate Laporan.** Generate laporan harian, bulanan, triwulan, atau semester dalam bentuk pdf atau doc.
 - **Import Data.** Import data secara massal menggunakan file CSV:
   - Import data siswa dalam jumlah banyak
   - Import data guru
