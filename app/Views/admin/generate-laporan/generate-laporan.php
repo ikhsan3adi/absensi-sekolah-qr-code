@@ -33,13 +33,19 @@
                                class="card-body d-flex flex-column">
                                <?= csrf_field() ?>
                               <h4 class="text-primary"><b>Laporan Absen Siswa</b></h4>
+                              <select name="periode" class="custom-select mb-3" aria-label="Periode laporan" data-periode>
+                                 <option value="harian">Harian</option>
+                                 <option value="bulanan" selected>Bulanan</option>
+                                 <option value="triwulan">Triwulan (3 bulan)</option>
+                                 <option value="semester">Semester (6 bulan)</option>
+                              </select>
                               <div class="row align-items-center">
                                  <div class="col-auto">
-                                    <p class="d-inline"><b>Bulan :</b></p>
+                                    <label for="tanggalSiswa" class="text-dark"><b><span data-periode-label>Bulan</span> :</b></label>
                                  </div>
                                  <div class="col-5">
                                     <input type="month" name="tanggalSiswa" id="tanggalSiswa" class="form-control"
-                                       value="<?= date('Y-m'); ?>">
+                                       value="<?= date('Y-m'); ?>" data-periode-tanggal data-hari-ini="<?= date('Y-m-d'); ?>" required>
                                  </div>
                               </div>
                               <select name="kelas" class="custom-select mt-3">
@@ -105,13 +111,19 @@
                                <?= csrf_field() ?>
                               <h4 class="text-success"><b>Laporan Absen Guru</b></h4>
                               <p>Total jumlah guru : <b><?= count($guru); ?></b></p>
+                              <select name="periode" class="custom-select mb-3" aria-label="Periode laporan" data-periode>
+                                 <option value="harian">Harian</option>
+                                 <option value="bulanan" selected>Bulanan</option>
+                                 <option value="triwulan">Triwulan (3 bulan)</option>
+                                 <option value="semester">Semester (6 bulan)</option>
+                              </select>
                               <div class="row align-items-center">
                                  <div class="col-auto">
-                                    <p class="d-inline"><b>Bulan :</b></p>
+                                    <label for="tanggalGuru" class="text-dark"><b><span data-periode-label>Bulan</span> :</b></label>
                                  </div>
                                  <div class="col-5">
                                     <input type="month" name="tanggalGuru" id="tanggalGuru" class="form-control"
-                                       value="<?= date('Y-m'); ?>">
+                                       value="<?= date('Y-m'); ?>" data-periode-tanggal data-hari-ini="<?= date('Y-m-d'); ?>" required>
                                  </div>
                               </div>
                               <div class="mt-auto d-flex flex-column">
@@ -151,4 +163,8 @@
       </div>
    </div>
 </div>
+<?= $this->endSection() ?>
+
+<?= $this->section('scripts') ?>
+<?= $this->include('admin/generate-laporan/_periode-script') ?>
 <?= $this->endSection() ?>
