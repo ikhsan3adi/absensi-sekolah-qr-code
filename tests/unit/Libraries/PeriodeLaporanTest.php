@@ -3,6 +3,7 @@
 namespace Tests\Unit\Libraries;
 
 use App\Libraries\PeriodeLaporan;
+use CodeIgniter\Events\Events;
 use CodeIgniter\I18n\Time;
 use CodeIgniter\Test\CIUnitTestCase;
 use CodeIgniter\Test\DatabaseTestTrait;
@@ -80,6 +81,24 @@ final class PeriodeLaporanTest extends CIUnitTestCase
         $this->aturHariKerja('1,2,3,4,5,6');
         $this->assertCount(27, PeriodeLaporan::dari('bulanan', '2024-01')->hariKerja());
         $this->assertCount(1, PeriodeLaporan::dari('harian', '2024-01-06')->hariKerja());
+    }
+
+    public function testPengaturanHariKerjaDibacaSekali(): void
+    {
+        $jumlah = 0;
+        $hitung = static function ($query) use (&$jumlah): void {
+            $jumlah += (int) str_contains((string) $query, 'general_settings');
+        };
+        Events::on('DBQuery', $hitung);
+
+        try {
+            $hari = PeriodeLaporan::dari('semester', '2024-01')->hariKerja();
+        } finally {
+            Events::removeListener('DBQuery', $hitung);
+        }
+
+        $this->assertCount(130, $hari);
+        $this->assertSame(1, $jumlah);
     }
 
     public function testRekapMenghitungPerBulanSampaiHariIni(): void

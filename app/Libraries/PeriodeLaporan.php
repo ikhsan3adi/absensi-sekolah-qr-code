@@ -3,6 +3,7 @@
 namespace App\Libraries;
 
 use CodeIgniter\I18n\Time;
+use Config\School;
 
 /**
  * Rentang tanggal sebuah laporan: satu hari, atau beberapa bulan penuh
@@ -64,9 +65,13 @@ class PeriodeLaporan
     */
    public function hariKerja(): array
    {
+      // Dibaca sekali di sini karena isWorkingDay() membaca database setiap dipanggil
+      $pengaturan = (new School())::$generalSettings;
+      $hariKerja  = array_map('trim', explode(',', ($pengaturan->hari_kerja ?? '') ?: '1,2,3,4,5'));
+
       $hari = [];
       for ($tanggal = $this->mulai; !$tanggal->isAfter($this->selesai); $tanggal = $tanggal->addDays(1)) {
-         if (isWorkingDay($tanggal->toDateString())) {
+         if (in_array($tanggal->format('N'), $hariKerja, true)) {
             $hari[] = $tanggal;
          }
       }
