@@ -309,18 +309,25 @@ if (!function_exists('getCSVInputValue')) {
     }
 }
 
+//get working days (1 = Monday ... 7 = Sunday) from general_settings.hari_kerja
+if (!function_exists('workingDays')) {
+    /**
+     * @return int[]
+     */
+    function workingDays(): array
+    {
+        $settings = (new \Config\School())::$generalSettings;
+        $value = ($settings->hari_kerja ?? '') ?: '1,2,3,4,5';
+
+        return array_map('intval', explode(',', $value));
+    }
+}
+
 //check if a date is a working day based on general_settings.hari_kerja
 if (!function_exists('isWorkingDay')) {
     function isWorkingDay($date)
     {
-        $dayNum = date('N', strtotime($date));
-        $schoolConfig = new \Config\School();
-        $settings = $schoolConfig::$generalSettings;
-        if (!empty($settings) && !empty($settings->hari_kerja)) {
-            $workingDays = array_map('trim', explode(',', $settings->hari_kerja));
-            return in_array((string)$dayNum, $workingDays);
-        }
-        return $dayNum <= 5;
+        return in_array((int) date('N', strtotime($date)), workingDays(), true);
     }
 }
 

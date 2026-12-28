@@ -14,7 +14,7 @@
       </td>
    </tr>
 </table>
-<span>Bulan : <?= esc($bulan); ?></span>
+<span><?= esc($labelPeriode); ?> : <?= esc($judulPeriode); ?></span>
 <table align="center" border="1">
    <thead>
       <td></td>

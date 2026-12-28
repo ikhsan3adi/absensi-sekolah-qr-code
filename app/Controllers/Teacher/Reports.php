@@ -4,10 +4,8 @@ namespace App\Controllers\Teacher;
 
 use App\Controllers\BaseController;
 use CodeIgniter\I18n\Time;
-use DateTime;
-use DateInterval;
-use DatePeriod;
 
+use App\Libraries\PeriodeLaporan;
 use App\Models\KelasModel;
 use App\Models\SiswaModel;
 use App\Models\PresensiSiswaModel;
@@ -65,24 +63,17 @@ class Reports extends BaseController
         }
 
         $kelasData = (array) $this->kelasModel->getKelas($idKelas);
-        $bulan = $this->request->getVar('bulan');
+        $periode = PeriodeLaporan::dari(
+            $this->request->getVar('periode') ?? 'bulanan',
+            $this->request->getVar('bulan')
+        );
+        $hariKerja = $periode?->hariKerja();
 
-        $begin = new Time($bulan, locale: 'id');
-        $end = (new DateTime($begin->format('Y-m-t')))->modify('+1 day');
-        $interval = DateInterval::createFromDateString('1 day');
-        $period = new DatePeriod($begin, $interval, $end);
-
-        $arrayTanggal = [];
-        $dataAbsen = [];
-
-        foreach ($period as $value) {
-            if (isWorkingDay($value->format('Y-m-d'))) {
-                $lewat = Time::parse($value->format('Y-m-d'))->isAfter(Time::today());
-                $absenByTanggal = $this->presensiSiswaModel->getPresensiByKelasTanggal($idKelas, $value->format('Y-m-d'));
-                $absenByTanggal['lewat'] = $lewat;
-                array_push($dataAbsen, $absenByTanggal);
-                array_push($arrayTanggal, Time::createFromInstance($value, locale: 'id'));
-            }
+        if (empty($hariKerja)) {
+            return redirect()->back()->with(
+                'error',
+                $periode ? 'Tidak ada hari kerja pada periode ini!' : 'Periode laporan tidak valid!'
+            );
         }
 
         $laki = 0;
@@ -93,27 +84,51 @@ class Reports extends BaseController
         }
 
         $data = [
-            'tanggal' => $arrayTanggal,
-            'bulan' => $begin->toLocalizedString('MMMM'),
-            'listAbsen' => $dataAbsen,
-            'listSiswa' => $siswa,
-            'rekapSiswa' => [
-                'laki' => $laki,
-                'perempuan' => count($siswa) - $laki
-            ],
+            'labelPeriode' => $periode->label(),
+            'judulPeriode' => $periode->judul(),
             'kelas' => $kelasData,
             'grup' => "kelas " . $kelasData['kelas'],
         ];
+
+        if ($periode->perluRekap()) {
+            $view = 'admin/generate-laporan/laporan-rekap';
+            $data += [
+                'peran' => 'siswa',
+                'hariKerja' => $hariKerja,
+                'daftar' => array_map(fn ($s) => ['id' => $s['id_siswa'], 'nama' => $s['nama_siswa']], $siswa),
+                'presensi' => $this->presensiSiswaModel->getKehadiranPerTanggal($idKelas, $periode->mulai(), $periode->selesai()),
+                'jumlahLaki' => $laki,
+            ];
+        } else {
+            $dataAbsen = [];
+
+            foreach ($hariKerja as $value) {
+                $absenByTanggal = $this->presensiSiswaModel->getPresensiByKelasTanggal($idKelas, $value->toDateString());
+                $absenByTanggal['lewat'] = $value->isAfter(Time::today());
+                array_push($dataAbsen, $absenByTanggal);
+            }
+
+            $view = 'admin/generate-laporan/laporan-siswa';
+            $data += [
+                'tanggal' => $hariKerja,
+                'listAbsen' => $dataAbsen,
+                'listSiswa' => $siswa,
+                'rekapSiswa' => [
+                    'laki' => $laki,
+                    'perempuan' => count($siswa) - $laki
+                ],
+            ];
+        }
 
         if ($type == 'doc') {
             $this->response->setHeader('Content-type', 'application/vnd.ms-word');
             $this->response->setHeader(
                 'Content-Disposition',
-                'attachment;Filename=laporan_absen_' . $kelasData['kelas'] . '_' . $begin->toLocalizedString('MMMM-Y') . '.doc'
+                'attachment;Filename=laporan_absen_' . $kelasData['kelas'] . '_' . $periode->namaBerkas() . '.doc'
             );
-            return view('admin/generate-laporan/laporan-siswa', $data);
+            return view($view, $data);
         }
 
-        return view('admin/generate-laporan/laporan-siswa', $data) . view('admin/generate-laporan/topdf');
+        return view($view, $data) . view('admin/generate-laporan/topdf');
     }
 }
