@@ -101,6 +101,21 @@ final class PeriodeLaporanTest extends CIUnitTestCase
         $this->assertSame(1, $jumlah);
     }
 
+    public function testLaporanDanIsWorkingDayMemakaiAturanYangSama(): void
+    {
+        foreach (['1, 3 ,6' => [1, 3, 6], '' => [1, 2, 3, 4, 5]] as $pengaturan => $hariKerja) {
+            $this->aturHariKerja($pengaturan);
+            $this->assertSame($hariKerja, workingDays());
+
+            $laporan = array_map(
+                static fn (Time $hari) => $hari->toDateString(),
+                PeriodeLaporan::dari('bulanan', '2024-01')->hariKerja()
+            );
+            $januari = array_map(static fn (int $hari) => sprintf('2024-01-%02d', $hari), range(1, 31));
+            $this->assertSame(array_values(array_filter($januari, 'isWorkingDay')), $laporan);
+        }
+    }
+
     public function testRekapMenghitungPerBulanSampaiHariIni(): void
     {
         Time::setTestNow('2024-02-02 10:00:00');
