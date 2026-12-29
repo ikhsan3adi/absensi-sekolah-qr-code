@@ -21,7 +21,7 @@ class Scan extends BaseController
 
    public function __construct()
    {
-      $this->WANotificationEnabled = getenv('WA_NOTIFICATION') === 'true' ? true : false;
+      $this->WANotificationEnabled = env('WA_NOTIFICATION') === true;
 
       $this->siswaModel = new SiswaModel();
       $this->guruModel = new GuruModel();
@@ -246,8 +246,8 @@ class Scan extends BaseController
 
    protected function sendNotification($message)
    {
-      $token = getenv('WHATSAPP_TOKEN');
-      $provider = getenv('WHATSAPP_PROVIDER');
+      $token = env('WHATSAPP_TOKEN');
+      $provider = env('WHATSAPP_PROVIDER');
 
       if (empty($provider)) {
          return;
