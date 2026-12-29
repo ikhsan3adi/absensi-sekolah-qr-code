@@ -8,17 +8,11 @@ use CodeIgniter\Test\CIUnitTestCase;
 use Config\App;
 
 /**
- * Kompatibilitas dengan konfigurasi server/hosting yang umum ditemui.
- *
  * @internal
  */
 final class ServerCompatibilityTest extends CIUnitTestCase
 {
-    /**
-     * Nginx dengan `fastcgi_split_path_info` mengirim PATH_INFO berupa string
-     * kosong. Rute harus tetap terbaca, kalau tidak /login akan dianggap "/"
-     * dan dialihkan terus-menerus (#234).
-     */
+    /** Nginx dapat mengirim PATH_INFO kosong (#234) */
     public function testRouteIsDetectedWhenPathInfoIsEmpty(): void
     {
         $server = [
@@ -33,9 +27,6 @@ final class ServerCompatibilityTest extends CIUnitTestCase
         $this->assertSame('login', $factory->detectRoutePath());
     }
 
-    /**
-     * Aplikasi harus tetap bisa boot ketika hosting menonaktifkan putenv() (#233).
-     */
     public function testBootsWhenPutenvIsDisabled(): void
     {
         $root = dirname(__DIR__, 3);
@@ -64,8 +55,6 @@ final class ServerCompatibilityTest extends CIUnitTestCase
     }
 
     /**
-     * Polyfill hanya berguna bila dimuat sebelum Boot.php di setiap entry point.
-     *
      * @dataProvider provideEntryPoints
      */
     public function testEntryPointLoadsPolyfillBeforeBoot(string $file): void

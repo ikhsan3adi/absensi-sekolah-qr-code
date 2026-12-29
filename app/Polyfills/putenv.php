@@ -1,16 +1,8 @@
 <?php
 
 /**
- * Beberapa hosting menonaktifkan putenv() lewat `disable_functions`, sehingga
- * DotEnv milik CodeIgniter gagal dengan "Call to undefined function
- * CodeIgniter\Config\putenv()".
- *
- * Framework memanggil putenv() tanpa backslash, jadi PHP mencari fungsi di
- * namespace pemanggil terlebih dahulu. Pengganti di bawah cukup no-op karena
- * DotEnv juga mengisi $_ENV dan $_SERVER. Akibatnya, nilai dari file .env harus
- * dibaca dengan env(), bukan getenv().
- *
- * File ini harus dimuat sebelum Boot.php (lihat public/index.php dan spark).
+ * Pengganti putenv() untuk hosting yang menonaktifkannya. Cukup no-op karena
+ * DotEnv juga mengisi $_ENV dan $_SERVER, jadi baca nilai .env dengan env().
  */
 
 namespace CodeIgniter\Config {
@@ -22,7 +14,6 @@ namespace CodeIgniter\Config {
     }
 }
 
-// Dipakai oleh `php spark key:generate`
 namespace CodeIgniter\Commands\Encryption {
     if (! \function_exists('putenv')) {
         function putenv(string $assignment): bool
@@ -32,7 +23,6 @@ namespace CodeIgniter\Commands\Encryption {
     }
 }
 
-// Dipakai oleh `php spark env`
 namespace CodeIgniter\Commands\Utilities {
     if (! \function_exists('putenv')) {
         function putenv(string $assignment): bool
