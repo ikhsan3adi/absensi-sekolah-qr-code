@@ -48,7 +48,7 @@
                             <p class="card-category">Bulan: <?= date('F', mktime(0, 0, 0, $selectedMonth, 10)) ?> <?= $selectedYear ?></p>
                         </div>
                         <div>
-                            <a href="<?= base_url('admin/holiday/generate-weekend') ?>" class="btn btn-white btn-sm text-info mr-2">
+                            <a href="<?= base_url("admin/holiday/generate-weekend?month={$selectedMonth}&year={$selectedYear}") ?>" class="btn btn-white btn-sm text-info mr-2">
                                 <i class="material-icons">calendar_today</i> Generate Hari Non-Kerja
                             </a>
                         </div>
@@ -118,7 +118,7 @@
                                                 <td><b><?= date('d/m/Y', strtotime($h['tanggal'])) ?></b></td>
                                                 <td><?= esc($h['keterangan']) ?></td>
                                                 <td>
-                                                    <button type="button" class="btn btn-info btn-link btn-sm btn-edit" title="Ubah" data-id="<?= $h['id'] ?>" data-tanggal="<?= esc($h['tanggal'], 'attr') ?>" data-keterangan="<?= esc($h['keterangan'], 'attr') ?>">
+                                                    <button type="button" class="btn btn-info btn-link btn-sm btn-edit" title="Ubah" data-toggle="modal" data-target="#modalEditHoliday" data-id="<?= $h['id'] ?>" data-tanggal="<?= esc($h['tanggal'], 'attr') ?>" data-keterangan="<?= esc($h['keterangan'], 'attr') ?>">
                                                         <i class="material-icons">edit</i>
                                                     </button>
                                                     <button type="button" class="btn btn-danger btn-link btn-sm btn-delete-single" data-id="<?= $h['id'] ?>">
@@ -189,7 +189,7 @@
         });
 
         // Check All
-        $('#checkAll').on('change', function() {
+        $('#checkAll').on('click', function() {
             $('.holiday-checkbox').prop('checked', this.checked);
             toggleBulkButton();
         });
@@ -216,7 +216,6 @@
             $('#editId').val($(this).attr('data-id'));
             $('#editTanggal').val($(this).attr('data-tanggal'));
             $('#editKeterangan').val($(this).attr('data-keterangan'));
-            $('#modalEditHoliday').modal('show');
         });
 
         // Single Delete (delegated karena DataTable)

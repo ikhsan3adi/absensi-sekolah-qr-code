@@ -94,7 +94,8 @@
 
    pilihan.on('change', perbaruiJumlah);
 
-   $('#pilihSemua').on('change', function () {
+   // Jangan pakai 'change', Material Design memicunya terus selama form fokus
+   $('#pilihSemua').on('click', function () {
       pilihan.prop('checked', this.checked);
       perbaruiJumlah();
    });
