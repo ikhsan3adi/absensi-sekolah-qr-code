@@ -304,4 +304,79 @@ final class AttendanceFlowTest extends CIUnitTestCase
         
         $this->assertEquals(2, $totalCount, 'Should have attendance for 2 days');
     }
+
+    public function testPresensiTerakhirListsScannedStudent(): void
+    {
+        $this->db->table('tb_presensi_siswa')->emptyTable();
+
+        $this->withSession()->get('/scan/terakhir/masuk')->assertDontSee('Test Siswa Integration');
+
+        $this->withSession()->post('/scan/cek', [
+            'unique_code' => $this->siswaUniqueCode,
+            'waktu' => 'masuk',
+        ]);
+
+        $masuk = $this->withSession()->get('/scan/terakhir/masuk');
+        $masuk->assertStatus(200);
+        $masuk->assertSee('Test Siswa Integration');
+
+        $this->withSession()->get('/scan/terakhir/pulang')->assertDontSee('Test Siswa Integration');
+    }
+
+    public function testPresensiTerakhirIsNewestFirstLimitedAndOnlyForGivenDate(): void
+    {
+        $tanggal = '2030-01-10';
+
+        for ($i = 1; $i <= 11; $i++) {
+            $this->addPresensi("Siswa {$i}", $tanggal, sprintf('07:%02d:00', $i));
+        }
+        $this->addPresensi('Siswa Kemarin', '2030-01-09', '08:00:00');
+        $this->addPresensi('Siswa Izin', $tanggal, null);
+
+        $hasil = model(\App\Models\PresensiSiswaModel::class)->getPresensiTerakhir('masuk', $tanggal);
+
+        $this->assertSame(
+            array_map(static fn (int $i): string => "Siswa {$i}", range(11, 2)),
+            array_column($hasil, 'nama_siswa')
+        );
+        $this->assertSame('07:11:00', $hasil[0]['jam']);
+    }
+
+    public function testPresensiTerakhirEscapesStudentName(): void
+    {
+        $this->addPresensi('<script>alert(1)</script>', Time::today()->toDateString(), '23:59:59');
+
+        $result = $this->withSession()->get('/scan/terakhir/masuk');
+
+        $this->assertStringContainsString('&lt;script&gt;', $result->getBody());
+        $this->assertStringNotContainsString('<script>alert(1)</script>', $result->getBody());
+    }
+
+    public function testPresensiTerakhirRequiresLogin(): void
+    {
+        $this->logout();
+
+        $this->get('/scan/terakhir/masuk')->assertRedirect();
+    }
+
+    private function addPresensi(string $nama, string $tanggal, ?string $jamMasuk): void
+    {
+        $this->db->table('tb_siswa')->insert([
+            'nis' => uniqid(),
+            'nama_siswa' => $nama,
+            'id_kelas' => $this->testKelasId,
+            'jenis_kelamin' => 'L',
+            'no_hp' => '08123456789',
+            'unique_code' => uniqid('test-', true),
+        ]);
+
+        $this->db->table('tb_presensi_siswa')->insert([
+            'id_siswa' => $this->db->insertID(),
+            'id_kelas' => $this->testKelasId,
+            'tanggal' => $tanggal,
+            'jam_masuk' => $jamMasuk,
+            'id_kehadiran' => $jamMasuk === null ? 3 : 1,
+            'keterangan' => '',
+        ]);
+    }
 }
