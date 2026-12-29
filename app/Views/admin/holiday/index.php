@@ -104,11 +104,6 @@
                                       </tr>
                                     </thead>
                                     <tbody>
-                                        <?php if (empty($holidays)): ?>
-                                            <tr>
-                                                <td colspan="5" class="text-center">Tidak ada hari libur di bulan ini.</td>
-                                            </tr>
-                                        <?php endif; ?>
                                         <?php foreach ($holidays as $index => $h): ?>
                                             <tr>
                                                 <td>
@@ -189,7 +184,8 @@
     $(document).ready(function() {
         $('#tableHoliday').DataTable({
             columnDefs: [{ orderable: false, targets: [0, -1] }],
-            order: [[2, 'desc']]
+            order: [[2, 'desc']],
+            language: { emptyTable: 'Tidak ada hari libur di bulan ini.' }
         });
 
         // Check All
