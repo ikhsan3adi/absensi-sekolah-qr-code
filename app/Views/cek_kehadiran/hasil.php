@@ -83,9 +83,6 @@
                                         <th>Keterangan</th>
                                     </thead>
                                     <tbody>
-                                        <?php if (empty($history)): ?>
-                                            <tr><td colspan="5" class="text-center">Belum ada data kehadiran.</td></tr>
-                                        <?php endif; ?>
                                         <?php foreach ($history as $h): ?>
                                             <tr>
                                                 <td><span style="display:none"><?= $h['tanggal'] ?></span><?= date('d/m/Y', strtotime($h['tanggal'])) ?></td>
@@ -135,6 +132,7 @@
             "language": {
                 "search": "Cari Riwayat:",
                 "lengthMenu": "Tampilkan _MENU_ data",
+                "emptyTable": "Belum ada data kehadiran.",
                 "zeroRecords": "Tidak ada data yang cocok",
                 "info": "Menampilkan halaman _PAGE_ dari _PAGES_",
                 "infoEmpty": "Tidak ada data tersedia",

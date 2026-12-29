@@ -39,11 +39,6 @@
                                     <th>Aksi</th>
                                 </thead>
                                 <tbody>
-                                    <?php if (empty($perizinan)): ?>
-                                        <tr>
-                                            <td colspan="8" class="text-center">Tidak ada data pengajuan.</td>
-                                        </tr>
-                                    <?php endif; ?>
                                     <?php foreach ($perizinan as $index => $p): ?>
                                         <tr>
                                             <td><?= $index + 1 ?></td>
@@ -117,7 +112,8 @@
     $(document).ready(function() {
         $('#tablePerizinan').DataTable({
             columnDefs: [{ orderable: false, targets: [-1] }],
-            order: [[2, 'desc']]
+            order: [[2, 'desc']],
+            language: { emptyTable: 'Tidak ada data pengajuan.' }
         });
 
         // Konfirmasi Status (Setujui/Tolak) - delegated karena DataTable

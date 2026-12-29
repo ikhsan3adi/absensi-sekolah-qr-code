@@ -28,9 +28,6 @@
                                     <th>IP Address</th>
                                 </thead>
                                 <tbody>
-                                    <?php if (empty($logs)): ?>
-                                        <tr><td colspan="6" class="text-center">Belum ada riwayat aktivitas.</td></tr>
-                                    <?php endif; ?>
                                     <?php foreach ($logs as $l):
                                         [$oldHtml, $newHtml] = render_json_diff_side_by_side($l['data_lama'], $l['data_baru']);
                                     ?>
@@ -59,7 +56,8 @@
     $(document).ready(function() {
         $('#tableAudit').DataTable({
             "order": [[ 0, "desc" ]],
-            "pageLength": 50
+            "pageLength": 50,
+            "language": { "emptyTable": "Belum ada riwayat aktivitas." }
         });
     });
 </script>
