@@ -35,6 +35,13 @@ class Scan extends BaseController
       return view('scan/scan', $data);
    }
 
+   public function presensiTerakhir(string $waktu)
+   {
+      return view('scan/presensi-terakhir', [
+         'presensi' => $this->presensiSiswaModel->getPresensiTerakhir($waktu, Time::today()->toDateString()),
+      ]);
+   }
+
    public function cekKode()
    {
       // Cek apakah hari ini libur

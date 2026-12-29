@@ -74,6 +74,25 @@ class PresensiSiswaModel extends Model implements PresensiInterface
       return $this->where([$this->primaryKey => $idPresensi])->first();
    }
 
+   /** @param string $waktu 'masuk' atau 'pulang' */
+   public function getPresensiTerakhir(string $waktu, string $tanggal, int $limit = 10): array
+   {
+      $kolomJam = $waktu === 'pulang' ? 'jam_keluar' : 'jam_masuk';
+
+      return $this->db->table('tb_presensi_siswa')
+         ->select("tb_siswa.nama_siswa, tb_kelas.tingkat, tb_jurusan.jurusan, tb_kelas.index_kelas, tb_presensi_siswa.{$kolomJam} AS jam")
+         ->join('tb_siswa', 'tb_siswa.id_siswa = tb_presensi_siswa.id_siswa')
+         ->join('tb_kelas', 'tb_kelas.id_kelas = tb_siswa.id_kelas', 'left')
+         ->join('tb_jurusan', 'tb_jurusan.id = tb_kelas.id_jurusan', 'left')
+         ->where('tb_presensi_siswa.tanggal', $tanggal)
+         ->where("tb_presensi_siswa.{$kolomJam} IS NOT NULL")
+         ->orderBy("tb_presensi_siswa.{$kolomJam}", 'DESC')
+         ->orderBy('tb_presensi_siswa.id_presensi', 'DESC')
+         ->limit($limit)
+         ->get()
+         ->getResultArray();
+   }
+
    public function getPresensiByKelasTanggal($idKelas, $tanggal): array
    {
       return $this->db->table('tb_siswa')

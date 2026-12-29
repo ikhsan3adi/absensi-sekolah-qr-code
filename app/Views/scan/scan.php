@@ -118,6 +118,12 @@ $waktu == 'Masuk' ? $oppBtn = 'pulang' : $oppBtn = 'masuk';
                </div>
             </div>
             <div class="col-lg-3 col-xxl-3 order-2 order-lg-1">
+               <div class="card">
+                  <div class="card-body text-center">
+                     <h2 class="my-1" style="font-variant-numeric: tabular-nums;"><b id="jamSekarang">--:--:--</b></h2>
+                     <p class="mb-0" id="tanggalSekarang"></p>
+                  </div>
+               </div>
                <div class="card" id="tips-card">
                   <div class="card-body">
                      <h3 class="mt-2"><b>Tips</b></h3>
@@ -129,6 +135,12 @@ $waktu == 'Masuk' ? $oppBtn = 'pulang' : $oppBtn = 'masuk';
                </div>
             </div>
             <div class="col-lg-3 col-xxl-4 order-last">
+               <div class="card">
+                  <div class="card-body">
+                     <h3 class="mt-2"><b>Absen <?= strtolower($waktu); ?> terakhir</b></h3>
+                     <div id="presensiTerakhir"></div>
+                  </div>
+               </div>
                <div class="card" id="usage-card">
                   <div class="card-body">
                      <h3 class="mt-2"><b>Penggunaan</b></h3>
@@ -153,6 +165,27 @@ $waktu == 'Masuk' ? $oppBtn = 'pulang' : $oppBtn = 'masuk';
 <script type="text/javascript">
    let selectedDeviceId = null;
    let audio = new Audio("<?= base_url('assets/audio/beep.mp3'); ?>");
+
+   // Jam mengikuti waktu server karena waktu itulah yang dicatat saat absen
+   const selisihWaktu = <?= time() * 1000; ?> - Date.now();
+   const zonaWaktu = '<?= app_timezone(); ?>';
+   const formatJam = new Intl.DateTimeFormat('en-GB', { timeZone: zonaWaktu, timeStyle: 'medium' });
+   const formatTanggal = new Intl.DateTimeFormat('id-ID', { timeZone: zonaWaktu, dateStyle: 'full' });
+
+   function perbaruiJam() {
+      const sekarang = new Date(Date.now() + selisihWaktu);
+      $('#jamSekarang').text(formatJam.format(sekarang));
+      $('#tanggalSekarang').text(formatTanggal.format(sekarang));
+   }
+
+   function muatPresensiTerakhir() {
+      $('#presensiTerakhir').load("<?= base_url('scan/terakhir/' . strtolower($waktu)); ?>");
+   }
+
+   perbaruiJam();
+   setInterval(perbaruiJam, 1000);
+   muatPresensiTerakhir();
+
    const codeReader = new ZXing.BrowserMultiFormatReader();
    const sourceSelect = $('#pilihKamera');
 
@@ -269,6 +302,7 @@ $waktu == 'Masuk' ? $oppBtn = 'pulang' : $oppBtn = 'masuk';
             audio.play();
             console.log(response);
             $('#hasilScan').html(response);
+            muatPresensiTerakhir();
 
             $('html, body').animate({
                scrollTop: $("#hasilScan").offset().top

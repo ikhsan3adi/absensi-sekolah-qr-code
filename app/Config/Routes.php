@@ -42,6 +42,7 @@ $routes->group('scan', function (RouteCollection $routes) {
    $routes->get('masuk', 'Scan::index/Masuk');
    $routes->get('pulang', 'Scan::index/Pulang');
    $routes->post('cek', 'Scan::cekKode');
+   $routes->get('terakhir/(masuk|pulang)', 'Scan::presensiTerakhir/$1');
 });
 
 // Perizinan Publik
