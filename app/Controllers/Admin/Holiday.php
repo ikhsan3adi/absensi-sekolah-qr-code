@@ -20,8 +20,7 @@ class Holiday extends BaseController
             return $denied;
         }
 
-        $month = request()->getGet('month') ?? date('m');
-        $year = request()->getGet('year') ?? date('Y');
+        [$month, $year] = $this->bulanDipilih();
 
         $data = [
             'title' => 'Manajemen Hari Libur',
@@ -40,9 +39,8 @@ class Holiday extends BaseController
             return $denied;
         }
 
-        $month = date('m');
-        $year = date('Y');
-        
+        [$month, $year] = $this->bulanDipilih();
+
         $daysInMonth = date('t', strtotime("$year-$month-01"));
         $count = 0;
 
@@ -62,7 +60,7 @@ class Holiday extends BaseController
             }
         }
 
-        return redirect()->to(base_url('admin/holiday'))->with('success', "$count hari non-kerja berhasil ditambahkan untuk bulan ini.");
+        return $this->keBulan("$year-$month-01")->with('success', "$count hari non-kerja berhasil ditambahkan.");
     }
 
     public function save()
@@ -104,7 +102,7 @@ class Holiday extends BaseController
             }
         }
 
-        return redirect()->to(base_url('admin/holiday'))->with('success', "$count hari libur berhasil ditambahkan.");
+        return $this->keBulan($tanggal_mulai)->with('success', "$count hari libur berhasil ditambahkan.");
     }
 
     public function update()
@@ -144,9 +142,7 @@ class Holiday extends BaseController
         $data = $this->validator->getValidated();
         $this->holidayModel->update($id, $data);
 
-        [$year, $month] = explode('-', $data['tanggal']);
-
-        return redirect()->to(base_url("admin/holiday?month={$month}&year={$year}"))->with('success', 'Hari libur berhasil diubah.');
+        return $this->keBulan($data['tanggal'])->with('success', 'Hari libur berhasil diubah.');
     }
 
     public function delete($id)
@@ -155,8 +151,10 @@ class Holiday extends BaseController
             return $denied;
         }
 
-        $this->holidayModel->delete($id);
-        return redirect()->to(base_url('admin/holiday'))->with('success', 'Hari libur berhasil dihapus.');
+        $holiday = $this->holidayModel->find((int) $id);
+        $this->holidayModel->delete((int) $id);
+
+        return $this->keBulan($holiday['tanggal'] ?? 'today')->with('success', 'Hari libur berhasil dihapus.');
     }
 
     public function bulkDelete()
@@ -170,8 +168,29 @@ class Holiday extends BaseController
             return redirect()->back()->with('error', 'Pilih hari libur yang ingin dihapus.');
         }
 
+        $holiday = $this->holidayModel->whereIn('id', $ids)->first();
         $this->holidayModel->whereIn('id', $ids)->delete();
-        return redirect()->to(base_url('admin/holiday'))->with('success', count($ids) . ' hari libur berhasil dihapus.');
+
+        return $this->keBulan($holiday['tanggal'] ?? 'today')->with('success', count($ids) . ' hari libur berhasil dihapus.');
+    }
+
+    /** @return array{0: int, 1: int} bulan dan tahun dari query string */
+    private function bulanDipilih(): array
+    {
+        $month = (int) request()->getGet('month');
+        $year = (int) request()->getGet('year');
+
+        return [
+            $month >= 1 && $month <= 12 ? $month : (int) date('n'),
+            $year >= 1970 && $year <= 9999 ? $year : (int) date('Y'),
+        ];
+    }
+
+    private function keBulan(string $tanggal)
+    {
+        $waktu = strtotime($tanggal);
+
+        return redirect()->to(base_url('admin/holiday?month=' . date('m', $waktu) . '&year=' . date('Y', $waktu)));
     }
 
     private function denyUnlessPermitted()

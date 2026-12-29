@@ -125,6 +125,47 @@ final class HolidayUpdateTest extends CIUnitTestCase
         $this->assertStringNotContainsString('<script>alert(1)</script>', $result->getBody());
     }
 
+    public function testEveryActionReturnsToTheAffectedMonth(): void
+    {
+        $this->actingAs($this->makeUser('superadmin'));
+        $lain = $this->createHoliday('2030-01-07', 'Libur Lain');
+
+        $results = [
+            $this->post('admin/holiday/save', [
+                'tanggal_mulai'   => '2030-01-08',
+                'tanggal_selesai' => '2030-01-09',
+                'keterangan'      => 'Libur Baru',
+            ]),
+            $this->get('admin/holiday/generate-weekend?month=1&year=2030'),
+            $this->delete('admin/holiday/delete/' . $lain),
+            $this->post('admin/holiday/bulk-delete', ['holiday_ids' => [$this->holidayId]]),
+        ];
+
+        foreach ($results as $result) {
+            $this->assertStringEndsWith('admin/holiday?month=01&year=2030', $result->getRedirectUrl());
+        }
+    }
+
+    public function testGenerateWeekendUsesSelectedMonth(): void
+    {
+        $this->actingAs($this->makeUser('superadmin'));
+
+        $this->get('admin/holiday/generate-weekend?month=1&year=2030');
+
+        $this->seeInDatabase('tb_hari_libur', ['tanggal' => '2030-01-06']);
+    }
+
+    public function testInvalidMonthAndYearFallBackToToday(): void
+    {
+        $this->actingAs($this->makeUser('superadmin'));
+
+        $result = $this->get('admin/holiday?month=13&year=' . urlencode('<b id="uji">'));
+
+        $result->assertStatus(200);
+        $this->assertStringNotContainsString('<b id="uji">', $result->getBody());
+        $this->assertStringContainsString(date('F') . ' ' . date('Y'), $result->getBody());
+    }
+
     private function update(array $input)
     {
         return $this->post('admin/holiday/update', $input + [
