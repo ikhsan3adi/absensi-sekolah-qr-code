@@ -86,6 +86,7 @@ $routes->group('admin', function (RouteCollection $routes) {
       $routes->get('/', 'Holiday::index');
       $routes->get('generate-weekend', 'Holiday::generateWeekend');
       $routes->post('save', 'Holiday::save');
+      $routes->post('update', 'Holiday::update');
       $routes->post('bulk-delete', 'Holiday::bulkDelete');
       $routes->delete('delete/(:any)', 'Holiday::delete/$1');
    });
