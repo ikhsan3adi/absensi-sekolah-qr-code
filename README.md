@@ -58,7 +58,7 @@ Aplikasi Web Sistem Absensi Sekolah adalah sebuah proyek yang bertujuan untuk me
 - **Pengajuan Izin/Sakit Digital.** Siswa/guru dapat mengajukan izin ketidakhadiran secara mandiri melalui halaman publik (`/izin`). Pengajuan akan direview oleh admin/wali kelas dan jika disetujui, sistem otomatis mengisi presensi siswa/guru dengan status Sakit/Izin sesuai rentang tanggal.
 - **Cek Kehadiran Mandiri.** Portal publik (`/cek-kehadiran`) untuk mengecek riwayat kehadiran siswa tanpa perlu login.
 - **Sistem Poin Keterlambatan.** Sistem otomatis menghitung menit keterlambatan berdasarkan batas jam masuk dan mengakumulasikan poin pelanggaran ke profil siswa. Menampilkan top 5 siswa terlambat di dashboard.
-- **Manajemen Hari Libur.** Admin dapat menandai hari libur (tanggal tunggal atau rentang). Fitur auto-generator untuk menandai seluruh weekend dalam satu bulan. Sistem scanner menolak presensi pada tanggal libur.
+- **Manajemen Hari Libur.** Admin dapat menandai hari libur (tanggal tunggal atau rentang) serta mengubah tanggal dan keterangannya. Fitur auto-generator untuk menandai seluruh weekend dalam satu bulan. Sistem scanner menolak presensi pada tanggal libur.
 - **Pengaturan Hari Kerja.** Admin dapat mengkonfigurasi hari kerja sekolah (Senin-Sabtu) melalui menu Pengaturan. Sistem secara otomatis menandai hari di luar hari kerja sebagai libur dan menolak presensi pada hari tersebut.
 - **Pembedaan Status "Belum Scan" vs "Alfa".** Sistem membedakan siswa yang belum datang (Belum Scan) dengan yang bolos (Alfa). Status Alfa baru diberikan setelah melewati batas jam pulang.
 - **Peringatan Ketidakhadiran Beruntun.** Dashboard menampilkan siswa yang tidak hadir 3+ hari berturut-turut tanpa keterangan untuk deteksi dini.

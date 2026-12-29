@@ -123,6 +123,9 @@
                                                 <td><b><?= date('d/m/Y', strtotime($h['tanggal'])) ?></b></td>
                                                 <td><?= esc($h['keterangan']) ?></td>
                                                 <td>
+                                                    <button type="button" class="btn btn-info btn-link btn-sm btn-edit" title="Ubah" data-id="<?= $h['id'] ?>" data-tanggal="<?= esc($h['tanggal'], 'attr') ?>" data-keterangan="<?= esc($h['keterangan'], 'attr') ?>">
+                                                        <i class="material-icons">edit</i>
+                                                    </button>
                                                     <button type="button" class="btn btn-danger btn-link btn-sm btn-delete-single" data-id="<?= $h['id'] ?>">
                                                         <i class="material-icons">delete</i>
                                                     </button>
@@ -137,6 +140,35 @@
                 </div>
             </div>
         </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalEditHoliday" tabindex="-1" role="dialog" aria-labelledby="modalEditHolidayLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <form action="<?= base_url('admin/holiday/update') ?>" method="post" class="modal-content">
+            <?= csrf_field() ?>
+            <input type="hidden" name="id" id="editId">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalEditHolidayLabel">Ubah Hari Libur</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Tutup">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label for="editTanggal">Tanggal</label>
+                    <input type="date" name="tanggal" id="editTanggal" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label for="editKeterangan">Keterangan</label>
+                    <input type="text" name="keterangan" id="editKeterangan" class="form-control" maxlength="255" required>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Batal</button>
+                <button type="submit" class="btn btn-primary">Simpan</button>
+            </div>
+        </form>
     </div>
 </div>
 <?= $this->endSection() ?>
@@ -182,6 +214,13 @@
                     $('#formBulkDelete').submit();
                 }
             });
+        });
+
+        $(document).on('click', '.btn-edit', function() {
+            $('#editId').val($(this).attr('data-id'));
+            $('#editTanggal').val($(this).attr('data-tanggal'));
+            $('#editKeterangan').val($(this).attr('data-keterangan'));
+            $('#modalEditHoliday').modal('show');
         });
 
         // Single Delete (delegated karena DataTable)

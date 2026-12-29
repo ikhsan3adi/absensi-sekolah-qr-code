@@ -107,6 +107,48 @@ class Holiday extends BaseController
         return redirect()->to(base_url('admin/holiday'))->with('success', "$count hari libur berhasil ditambahkan.");
     }
 
+    public function update()
+    {
+        if ($denied = $this->denyUnlessPermitted()) {
+            return $denied;
+        }
+
+        $id = (int) request()->getPost('id');
+
+        if ($this->holidayModel->find($id) === null) {
+            return redirect()->to(base_url('admin/holiday'))->with('error', 'Hari libur tidak ditemukan.');
+        }
+
+        $valid = $this->validate([
+            'tanggal' => [
+                'rules'  => "required|valid_date[Y-m-d]|is_unique[tb_hari_libur.tanggal,id,{$id}]",
+                'errors' => [
+                    'required'   => 'Tanggal harus diisi.',
+                    'valid_date' => 'Tanggal tidak valid.',
+                    'is_unique'  => 'Tanggal tersebut sudah terdaftar sebagai hari libur.',
+                ],
+            ],
+            'keterangan' => [
+                'rules'  => 'required|max_length[255]',
+                'errors' => [
+                    'required'   => 'Keterangan harus diisi.',
+                    'max_length' => 'Keterangan maksimal 255 karakter.',
+                ],
+            ],
+        ]);
+
+        if (!$valid) {
+            return redirect()->back()->with('error', implode(' ', $this->validator->getErrors()));
+        }
+
+        $data = $this->validator->getValidated();
+        $this->holidayModel->update($id, $data);
+
+        [$year, $month] = explode('-', $data['tanggal']);
+
+        return redirect()->to(base_url("admin/holiday?month={$month}&year={$year}"))->with('success', 'Hari libur berhasil diubah.');
+    }
+
     public function delete($id)
     {
         if ($denied = $this->denyUnlessPermitted()) {
