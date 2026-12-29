@@ -6,8 +6,8 @@
     "license": "MIT",
     "require": {
         "php": "^7.4 || ^8.0",
-        "codeigniter4/framework": "^4.0",
-        "codeigniter4/shield": "^1.0.0.beta8",
+        "codeigniter4/framework": "^4.7.7",
+        "codeigniter4/shield": "^1.5",
         "endroid/qr-code": "^4.8"
     },
     "require-dev": {
