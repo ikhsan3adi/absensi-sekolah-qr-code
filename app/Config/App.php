@@ -200,8 +200,35 @@ class App extends BaseConfig
             return;
         }
 
-        $protocol = isset($_SERVER['HTTPS']) && strtolower($_SERVER['HTTPS']) === 'on' ? 'https' : 'http';
-        $host = $_SERVER['HTTP_HOST'];
-        $this->baseURL = $protocol . '://' . $host . '/';
+        $this->baseURL = self::detectBaseURL($_SERVER, $this->baseURL);
+    }
+
+    /**
+     * Host mengikuti alamat yang dibuka agar akses lewat IP LAN tetap jalan.
+     * app.baseURL di .env hanya dipakai untuk mengaktifkan https di belakang proxy.
+     */
+    public static function detectBaseURL(array $server, string $configured = ''): string
+    {
+        $address = '://' . $server['HTTP_HOST'] . self::detectBasePath($server) . '/';
+
+        $isHttps = strtolower((string) ($server['HTTPS'] ?? '')) === 'on'
+            || rtrim($configured, '/') . '/' === 'https' . $address;
+
+        return ($isHttps ? 'https' : 'http') . $address;
+    }
+
+    private static function detectBasePath(array $server): string
+    {
+        $scriptDir = rtrim(str_replace('\\', '/', dirname((string) ($server['SCRIPT_NAME'] ?? ''))), '/.');
+        $path      = rawurldecode(explode('?', (string) ($server['REQUEST_URI'] ?? '/'), 2)[0]);
+
+        // .htaccess di root project menyembunyikan folder public dari URL
+        foreach ([$scriptDir, preg_replace('#/public$#', '', $scriptDir)] as $basePath) {
+            if ($basePath !== '' && str_starts_with($path . '/', $basePath . '/')) {
+                return implode('/', array_map('rawurlencode', explode('/', $basePath)));
+            }
+        }
+
+        return '';
     }
 }
