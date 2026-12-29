@@ -111,6 +111,29 @@ class SiswaModel extends Model
       ]);
    }
 
+   /** @return array<int, int> [id_kelas => jumlah siswa] */
+   public function getJumlahSiswaPerKelas(): array
+   {
+      $rows = $this->db->table($this->table)
+         ->select('id_kelas, COUNT(*) AS jumlah')
+         ->groupBy('id_kelas')
+         ->get()
+         ->getResultArray();
+
+      return array_map('intval', array_column($rows, 'jumlah', 'id_kelas'));
+   }
+
+   /** @return int jumlah siswa yang dipindahkan */
+   public function pindahKelas(array $idSiswa, int $kelasAsal, int $kelasTujuan): int
+   {
+      $this->db->table($this->table)
+         ->where('id_kelas', $kelasAsal)
+         ->whereIn('id_siswa', $idSiswa)
+         ->update(['id_kelas' => $kelasTujuan]);
+
+      return $this->db->affectedRows();
+   }
+
    public function getSiswaCountByKelas($kelasId = null)
    {
       if (empty($kelasId)) {
