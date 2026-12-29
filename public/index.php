@@ -50,6 +50,9 @@ require FCPATH . '../app/Config/Paths.php';
 
 $paths = new Config\Paths();
 
+// Must be loaded before Boot.php
+require FCPATH . '../app/Polyfills/putenv.php';
+
 // LOAD THE FRAMEWORK BOOTSTRAP FILE
 require $paths->systemDirectory . '/Boot.php';
 
