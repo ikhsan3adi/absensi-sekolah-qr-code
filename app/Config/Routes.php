@@ -117,6 +117,8 @@ $routes->group('admin', function (RouteCollection $routes) {
       $routes->post('/', 'Admin\DataSiswa::ambilDataSiswa');
       $routes->get('create', 'Admin\DataSiswa::formTambahSiswa');
       $routes->post('create', 'Admin\DataSiswa::saveSiswa');
+      $routes->get('pindah-kelas', 'Admin\DataSiswa::formPindahKelas');
+      $routes->post('pindah-kelas', 'Admin\DataSiswa::pindahKelas');
       $routes->get('edit/(:any)', 'Admin\DataSiswa::formEditSiswa/$1');
       $routes->post('edit', 'Admin\DataSiswa::updateSiswa');
       $routes->delete('delete/(:any)', 'Admin\DataSiswa::delete/$1');

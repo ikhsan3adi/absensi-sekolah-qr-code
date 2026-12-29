@@ -212,6 +212,67 @@ class DataSiswa extends BaseController
       return redirect()->to('/admin/siswa/edit/' . $idSiswa);
    }
 
+   public function formPindahKelas()
+   {
+      $idKelas = (int) $this->request->getGet('id_kelas');
+
+      return view('admin/data/pindah-kelas', [
+         'title' => 'Pindah Kelas',
+         'ctx' => 'siswa',
+         'kelas' => $this->kelasModel->getDataKelas(),
+         'jumlahSiswa' => $this->siswaModel->getJumlahSiswaPerKelas(),
+         'idKelas' => $idKelas,
+         'siswa' => $idKelas ? $this->siswaModel->getSiswaByKelas($idKelas) : []
+      ]);
+   }
+
+   public function pindahKelas()
+   {
+      $valid = $this->validate([
+         'kelas_asal' => [
+            'rules' => 'required|is_natural_no_zero',
+            'errors' => [
+               'required' => 'Pilih kelas asal.',
+               'is_natural_no_zero' => 'Kelas asal tidak valid.'
+            ]
+         ],
+         'kelas_tujuan' => [
+            'rules' => 'required|is_natural_no_zero|differs[kelas_asal]|is_not_unique[tb_kelas.id_kelas]',
+            'errors' => [
+               'required' => 'Pilih kelas tujuan.',
+               'is_natural_no_zero' => 'Kelas tujuan tidak valid.',
+               'differs' => 'Kelas tujuan harus berbeda dari kelas asal.',
+               'is_not_unique' => 'Kelas tujuan tidak ditemukan.'
+            ]
+         ],
+         'id_siswa.*' => [
+            'rules' => 'required|is_natural_no_zero',
+            'errors' => [
+               'required' => 'Pilih minimal satu siswa.',
+               'is_natural_no_zero' => 'Data siswa tidak valid.'
+            ]
+         ]
+      ]);
+
+      $kelasAsal = (int) $this->request->getPost('kelas_asal');
+      $halaman = redirect()->to(base_url('admin/siswa/pindah-kelas?id_kelas=' . $kelasAsal));
+
+      if (!$valid) {
+         return $halaman->with('error', true)->with('msg', implode(' ', array_unique($this->validator->getErrors())));
+      }
+
+      $kelasTujuan = (int) $this->request->getPost('kelas_tujuan');
+      $jumlah = $this->siswaModel->pindahKelas($this->request->getPost('id_siswa'), $kelasAsal, $kelasTujuan);
+
+      if ($jumlah === 0) {
+         return $halaman->with('error', true)->with('msg', 'Tidak ada siswa yang dipindahkan.');
+      }
+
+      $namaKelas = $this->kelasModel->getKelas($kelasTujuan)->kelas;
+
+      return $halaman->with('error', false)->with('msg', "{$jumlah} siswa dipindahkan ke kelas {$namaKelas}.");
+   }
+
    public function delete($id)
    {
       $result = $this->siswaModel->delete($id);
